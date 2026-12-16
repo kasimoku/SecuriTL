@@ -23,12 +23,20 @@ const TONES = {
 const DEFAULT_TONE = { name: '名無しのセキュリティ民', handle: 'anon', icon: '👤' };
 
 /* ---------- 投稿者（カード本体）---------- */
-const AVATARS = ['🦊','🐼','🐧','🦉','🐸','🐙','🦄','🐯','🐨','🐹','🐰','🦁','🐮','🐷','🐵','🦖','🐳','🦋','🐝','🍄','🌵','🍙','🍣','🍩','🧁','🎃','👾','🤖','👻','🧸','🪐','🌙','⚡','🌈','🍀','🎧','🛸','🧊','🐿️','🦔','🦦','🦥','🐢','🦩','🐬','🦭','🦜','🐞','🍓','🥑'];
-const NAMES = [
-  ['受験生A', 'juken_a'], ['セキュマネ勉強中', 'sg_benkyo'], ['情シスの新人', 'joshis_new'],
-  ['朝活セキュ', 'asakatsu_sg'], ['通勤電車で暗記', 'tsukin_anki'], ['過去問ゾンビ', 'kakomon_zombie'],
-  ['合格したい人', 'gokaku_shitai'], ['IPA信者', 'ipa_fan'], ['総務のひと', 'somu_hito'],
-  ['夜型受験生', 'yorugata_sg'], ['リスク保有系女子', 'risk_hoyu'], ['ゼロトラスト太郎', 'zerotrust_taro'],
+// 1アカウント＝1アイコン（リプ主の絵文字とは重ならないようにしている）
+const AUTHORS = [
+  { name: '受験生A',           handle: 'juken_a',        icon: '🦊' },
+  { name: 'セキュマネ勉強中',   handle: 'sg_benkyo',      icon: '🐧' },
+  { name: '情シスの新人',       handle: 'joshis_new',     icon: '🐣' },
+  { name: '朝活セキュ',         handle: 'asakatsu_sg',    icon: '🌅' },
+  { name: '通勤電車で暗記',     handle: 'tsukin_anki',    icon: '🚃' },
+  { name: '過去問ゾンビ',       handle: 'kakomon_zombie', icon: '🧟' },
+  { name: '合格したい人',       handle: 'gokaku_shitai',  icon: '🌸' },
+  { name: 'IPA信者',            handle: 'ipa_fan',        icon: '🦉' },
+  { name: '総務のひと',         handle: 'somu_hito',      icon: '🐼' },
+  { name: '夜型受験生',         handle: 'yorugata_sg',    icon: '🌙' },
+  { name: 'リスク保有系女子',   handle: 'risk_hoyu',      icon: '🦩' },
+  { name: 'ゼロトラスト太郎',   handle: 'zerotrust_taro', icon: '🛡️' },
 ];
 
 /* ---------- 保存 ---------- */
@@ -87,8 +95,7 @@ function fmtAgo(ts) {
   return `${d.getMonth() + 1}月${d.getDate()}日`;
 }
 function authorOf(card) {
-  const [name, handle] = NAMES[hash(card.id) % NAMES.length];
-  return { name, handle, icon: AVATARS[hash('icon:' + card.id) % AVATARS.length] };
+  return AUTHORS[hash(card.id) % AUTHORS.length];
 }
 const memosOf = (id) => state.memos[id] || [];
 const replyCount = (card) => (card.replies?.length || 0) + memosOf(card.id).length;
