@@ -21,7 +21,8 @@
   "id": "c051",
   "category": "脅威",
   "text": "140文字以内の本文",
-  "isQuestion": true,
+  "isQuestion": false,
+  "image": "ismpic/padlock.jpg",
   "replies": [
     { "tone": "teacher", "text": "回答" },
     { "tone": "gal", "text": "同じ答えを別の語調で" }
@@ -29,6 +30,7 @@
 }
 ```
 
+- `image` は任意。`ismpic/` などの画像パスを入れるとカードに画像が付く（横長 1.91:1 で切り抜き表示）
 - `id` は一意にする（view数・メモ・リストは id で保存されるので、後から変えない）
 - `tone` に使える値: `teacher` `gal` `cynic` `hotblood` `kansai` `butler` `chuuni` `granny` `robot`
   （増やすときは `app.js` の `TONES` に追加。未登録の tone は「名無し」で表示される）

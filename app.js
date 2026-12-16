@@ -165,6 +165,10 @@ function favBtnHTML(id, withLabel) {
       <span class="ico">${on ? ICON.favOn : ICON.fav}</span><span class="num">${withLabel ? 'ファボ' : ''}</span>
     </button>`;
 }
+// カードに添付された画像（ファイル名に空白や全角文字があるので URL エンコードする）
+const mediaHTML = (card) => card.image
+  ? `<div class="post-media"><img src="${esc(encodeURI(card.image))}" alt="" loading="lazy" decoding="async"></div>`
+  : '';
 const tagHTML = (cat) => `<span class="post-tag" data-tag="${esc(cat)}" role="link">#${esc(cat)}</span>`;
 
 /* ---------- 描画: カード ---------- */
@@ -181,6 +185,7 @@ function postHTML(card, { listed = false } = {}) {
         <span class="post-meta">@${esc(a.handle)} · ${tagHTML(card.category)}</span>
       </div>
       <p class="post-text">${highlight(card.text)}</p>
+      ${mediaHTML(card)}
       ${card.isQuestion ? '<span class="q-chip">💬 リプ欄に回答あり</span>' : ''}
       <div class="actions">
         <button class="act reply${mine ? ' has-memo' : ''}" data-act="reply" aria-label="リプライ">
@@ -615,6 +620,7 @@ function renderThread() {
         </div>
       </div>
       <p class="post-text">${highlight(card.text)} ${tagHTML(card.category)}</p>
+      ${mediaHTML(card)}
       <div class="stamp">${card.isQuestion ? '❓ 疑問形' : '❗ 断定形'} · <b data-vc="${card.id}">${fmtCount(views) || 0}</b> 件の表示</div>
       <div class="actions">
         <span class="act reply"><span class="ico">${ICON.reply}</span><span class="num" data-rc="${card.id}">${fmtCount(replyCount(card))}</span></span>

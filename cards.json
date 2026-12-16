@@ -109,7 +109,8 @@
     "tone": "cynic",
     "text": "身代金を払ってもデータが戻る保証もないし、公開されない保証もない。犯罪者との約束を信じるのはおすすめしないね。"
    }
-  ]
+  ],
+  "image": "ismpic/warning画面？2.jpg"
  },
  {
   "id": "c006",
@@ -217,7 +218,8 @@
     "tone": "cynic",
     "text": "「至急」「極秘」「社長から」。この三点セットが揃ったら、だいたい社長じゃない。"
    }
-  ]
+  ],
+  "image": "ismpic/fishing.jpg"
  },
  {
   "id": "c011",
@@ -277,7 +279,8 @@
     "tone": "chuuni",
     "text": "獲物の通い路に罠を張る…我も使いたい戦術だ…（使ってはいけない）"
    }
-  ]
+  ],
+  "image": "ismpic/hacker2.jpg"
  },
  {
   "id": "c014",
@@ -321,7 +324,8 @@
     "tone": "robot",
     "text": "比較：ブルートフォース＝ID固定・PW可変。リバース＝PW固定・ID可変。対策：同一送信元からの試行検知。"
    }
-  ]
+  ],
+  "image": "ismpic/hacker1.jpg"
  },
  {
   "id": "c016",
@@ -341,7 +345,8 @@
     "tone": "cynic",
     "text": "「アカウントが停止されました」って言われると焦るよね。焦らせるのが手口の本体だよ。"
    }
-  ]
+  ],
+  "image": "ismpic/fishing.jpg"
  },
  {
   "id": "c017",
@@ -385,7 +390,8 @@
     "tone": "cynic",
     "text": "試験では「送信者の秘密鍵で暗号化」みたいなひっかけ選択肢が大好物だから、気をつけてね。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c019",
@@ -469,7 +475,8 @@
     "tone": "cynic",
     "text": "DESはもう古い共通鍵暗号だから、選択肢で「安全な方式」として出てきたら疑うように。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c023",
@@ -489,7 +496,8 @@
     "tone": "robot",
     "text": "知識要素：パスワード、PIN、秘密の質問。所持要素：ICカード、スマホ、トークン。生体要素：指紋、静脈、顔。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c024",
@@ -597,7 +605,8 @@
     "tone": "cynic",
     "text": "WAF入れたから脆弱性放置でOK、って考える会社が一番危ない。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock2.jpg"
  },
  {
   "id": "c029",
@@ -641,7 +650,8 @@
     "tone": "cynic",
     "text": "味方のはずのVPN装置が攻撃者の入口になる事件、何度見たことか。パッチ当てようね。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c031",
@@ -813,7 +823,8 @@
     "tone": "hotblood",
     "text": "トップの決意（方針）！守るべきルール（基準）！現場の手順！上から下まで一本筋を通せ！！"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c039",
@@ -857,7 +868,8 @@
     "tone": "cynic",
     "text": "番号が一個違うだけで選択肢が全部ひっかけになる。出題者の性格の悪さを感じるよね。"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c041",
@@ -925,7 +937,8 @@
     "tone": "robot",
     "text": "報告：速報（概ね3〜5日以内）と確報（30日以内、不正目的の場合は60日以内）の2段階デス。"
    }
-  ]
+  ],
+  "image": "ismpic/不安な情シス.jpg"
  },
  {
   "id": "c044",
@@ -965,7 +978,8 @@
     "tone": "robot",
     "text": "該当例：人種、信条、社会的身分、病歴、犯罪の経歴、犯罪被害の事実、障害、健康診断結果など。"
    }
-  ]
+  ],
+  "image": "ismpic/society.jpg"
  },
  {
   "id": "c046",
@@ -985,7 +999,8 @@
     "tone": "hotblood",
     "text": "国も自治体も企業も、そして国民も！みんなで守るのがサイバーセキュリティだ！！"
    }
-  ]
+  ],
+  "image": "ismpic/society.jpg"
  },
  {
   "id": "c047",
@@ -1109,7 +1124,8 @@
     "tone": "robot",
     "text": "比較表：ウイルス＝宿主必要・自己増殖あり。ワーム＝宿主不要・自己増殖あり。トロイの木馬＝宿主不要・自己増殖なし・偽装あり。"
    }
-  ]
+  ],
+  "image": "ismpic/malware1.jpg"
  },
  {
   "id": "c053",
@@ -1229,7 +1245,8 @@
     "tone": "granny",
     "text": "知らないうちに誰かに覗かれているなんて、気味が悪いねぇ。怪しいソフトは入れないことだよ。"
    }
-  ]
+  ],
+  "image": "ismpic/malware1.jpg"
  },
  {
   "id": "c059",
@@ -1309,7 +1326,8 @@
     "tone": "cynic",
     "text": "侵入した証拠を消す道具一式。泥棒が足跡を拭きながら歩いてるようなもんだね。"
    }
-  ]
+  ],
+  "image": "ismpic/malware1.jpg"
  },
  {
   "id": "c063",
@@ -1349,7 +1367,8 @@
     "tone": "gal",
     "text": "勝手に裏口作られるとかマジ最悪😤 一回やられたら全部点検しなきゃ"
    }
-  ]
+  ],
+  "image": "ismpic/hacker1.jpg"
  },
  {
   "id": "c065",
@@ -1389,7 +1408,8 @@
     "tone": "robot",
     "text": "対策：C&Cサーバへの通信を検知・遮断する「出口対策」。プロキシのログ監視、不審な宛先へのアクセス制限。"
    }
-  ]
+  ],
+  "image": "ismpic/malware2.jpg"
  },
  {
   "id": "c067",
@@ -1429,7 +1449,8 @@
     "tone": "cynic",
     "text": "請求書を開いたらマクロ有効化を求められる。そんな請求書、どこの会社が送るのさ。"
    }
-  ]
+  ],
+  "image": "ismpic/malware1.jpg"
  },
  {
   "id": "c069",
@@ -1469,7 +1490,8 @@
     "tone": "robot",
     "text": "対策：EDRによる振る舞い検知、PowerShell等の実行制限、ログ監視。"
    }
-  ]
+  ],
+  "image": "ismpic/malware1.jpg"
  },
  {
   "id": "c071",
@@ -1509,7 +1531,8 @@
     "tone": "cynic",
     "text": "実在のメールスレッドに混ざってくる。もはや「怪しいメールに注意」じゃ防げないレベルだよ。"
    }
-  ]
+  ],
+  "image": "ismpic/fishing.jpg"
  },
  {
   "id": "c073",
@@ -1629,7 +1652,8 @@
     "tone": "gal",
     "text": "警告音とか鳴ってビビるけど、ブラウザ閉じればOK！電話したら遠隔操作ソフト入れさせられるよ😱"
    }
-  ]
+  ],
+  "image": "ismpic/warning画面1.jpg"
  },
  {
   "id": "c079",
@@ -1949,7 +1973,8 @@
     "tone": "robot",
     "text": "特徴：特定標的、複数手法の組合せ、長期潜伏、内部での横展開（ラテラルムーブメント）。"
    }
-  ]
+  ],
+  "image": "ismpic/hacker2.jpg"
  },
  {
   "id": "c095",
@@ -1989,7 +2014,8 @@
     "tone": "kansai",
     "text": "うちだけ守っててもアカンちゅうことや。取引先のセキュリティもチェックせなあかんで。"
    }
-  ]
+  ],
+  "image": "ismpic/hacker2.jpg"
  },
  {
   "id": "c097",
@@ -2109,7 +2135,8 @@
     "tone": "kansai",
     "text": "主張があっても、人のサイト壊したらアカン。それは犯罪やで。"
    }
-  ]
+  ],
+  "image": "ismpic/malware2.jpg"
  },
  {
   "id": "c103",
@@ -2149,7 +2176,8 @@
     "tone": "gal",
     "text": "中身わかってないのに攻撃ツール使っちゃう系…それ普通に犯罪だから！🚨"
    }
-  ]
+  ],
+  "image": "ismpic/hacker2.jpg"
  },
  {
   "id": "c105",
@@ -2269,7 +2297,8 @@
     "tone": "granny",
     "text": "怖いところには近づかないのが一番だよ。"
    }
-  ]
+  ],
+  "image": "ismpic/hacker2.jpg"
  },
  {
   "id": "c111",
@@ -2469,7 +2498,8 @@
     "tone": "cynic",
     "text": "「全員に返信」と「CCに外部の人」。この組み合わせで何社が謝罪文を書いたことか。"
    }
-  ]
+  ],
+  "image": "ismpic/焦る情シス.jpg"
  },
  {
   "id": "c121",
@@ -2509,7 +2539,8 @@
     "tone": "robot",
     "text": "対策例：USBメモリの暗号化、PCの持ち出し管理、誤送信防止機能、操作手順の標準化。"
    }
-  ]
+  ],
+  "image": "ismpic/焦る情シス.jpg"
  },
  {
   "id": "c123",
@@ -2909,7 +2940,8 @@
     "tone": "chuuni",
     "text": "七つの鎖を断ち切る者…それが防御者の宿命…！"
    }
-  ]
+  ],
+  "image": "ismpic/hacker2.jpg"
  },
  {
   "id": "c143",
@@ -2949,7 +2981,8 @@
     "tone": "robot",
     "text": "対策：シェルを経由しないAPIの利用、入力値の検証（許可リスト方式）、実行権限の最小化。"
    }
-  ]
+  ],
+  "image": "ismpic/hacker1.jpg"
  },
  {
   "id": "c145",
@@ -3109,7 +3142,8 @@
     "tone": "robot",
     "text": "類似：リバースブルートフォース攻撃（パスワード固定でIDを変える）。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c153",
@@ -3149,7 +3183,8 @@
     "tone": "hotblood",
     "text": "長く！複雑に！辞書に載ってない文字列で迎え撃て！！"
    }
-  ]
+  ],
+  "image": "ismpic/hacker1.jpg"
  },
  {
   "id": "c155",
@@ -3269,7 +3304,8 @@
     "tone": "gal",
     "text": "送信元を偽って、返事を全部相手に送らせるんだよ！増幅されるからヤバい量になる😱"
    }
-  ]
+  ],
+  "image": "ismpic/malware2.jpg"
  },
  {
   "id": "c161",
@@ -3309,7 +3345,8 @@
     "tone": "kansai",
     "text": "「不在通知」のSMS、もう何回来たかわからへんわ。リンク押したらアカンで。"
    }
-  ]
+  ],
+  "image": "ismpic/account Lock.jpg"
  },
  {
   "id": "c163",
@@ -3349,7 +3386,8 @@
     "tone": "robot",
     "text": "関連：ホエーリング＝経営幹部など地位の高い人物を狙ったスピアフィッシング。"
    }
-  ]
+  ],
+  "image": "ismpic/fishing.jpg"
  },
  {
   "id": "c165",
@@ -3549,7 +3587,8 @@
     "tone": "butler",
     "text": "電話の相手のお名前と所属を伺った上で、こちらから正規の番号に折り返すのが安心でございます。"
    }
-  ]
+  ],
+  "image": "ismpic/詐欺電話.jpg"
  },
  {
   "id": "c175",
@@ -3629,7 +3668,8 @@
     "tone": "hotblood",
     "text": "目の前の攻撃に集中しつつ、周りも見ろ！それがプロだ！！"
    }
-  ]
+  ],
+  "image": "ismpic/malware2.jpg"
  },
  {
   "id": "c179",
@@ -3749,7 +3789,8 @@
     "tone": "robot",
     "text": "段階：初期侵入 → 基盤構築（バックドア設置）→ 内部侵入・調査（横展開）→ 目的遂行（情報窃取）。"
    }
-  ]
+  ],
+  "image": "ismpic/hacker2.jpg"
  },
  {
   "id": "c185",
@@ -3789,7 +3830,8 @@
     "tone": "hotblood",
     "text": "入られる前提で考えろ！出口を固めるのが現代の戦い方だ！！"
    }
-  ]
+  ],
+  "image": "ismpic/hacker1.jpg"
  },
  {
   "id": "c187",
@@ -3869,7 +3911,8 @@
     "tone": "robot",
     "text": "比較：境界型＝内側を信頼。ゼロトラスト＝何も信頼せず常に検証。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock2.jpg"
  },
  {
   "id": "c191",
@@ -3909,7 +3952,8 @@
     "tone": "hotblood",
     "text": "怪しいと思ったら一人で抱えるな！すぐ報告だ！それが組織を守る！！"
    }
-  ]
+  ],
+  "image": "ismpic/fishing.jpg"
  },
  {
   "id": "c193",
@@ -3949,7 +3993,8 @@
     "tone": "granny",
     "text": "失敗しても叱らずに、すぐ教えてくれてありがとう、って言える職場がいいねぇ。"
    }
-  ]
+  ],
+  "image": "ismpic/fishing.jpg"
  },
  {
   "id": "c195",
@@ -3989,7 +4034,8 @@
     "tone": "robot",
     "text": "NG行動：自己判断でのファイル削除、電源断、再起動、放置。"
    }
-  ]
+  ],
+  "image": "ismpic/焦る情シス.jpg"
  },
  {
   "id": "c197",
@@ -4269,7 +4315,8 @@
     "tone": "cynic",
     "text": "名前が似てないのに一緒に出てくるから、試験では混ぜてくる。気をつけて。"
    }
-  ]
+  ],
+  "image": "ismpic/hacker2.jpg"
  },
  {
   "id": "c211",
@@ -4309,7 +4356,8 @@
     "tone": "cynic",
     "text": "最近はAIのほうが人間より正解率高かったりする。皮肉なもんだね。"
    }
-  ]
+  ],
+  "image": "ismpic/hacker2.jpg"
  },
  {
   "id": "c213",
@@ -4349,7 +4397,8 @@
     "tone": "robot",
     "text": "手口の分類：取引先との請求書の偽装、経営者等へのなりすまし、窃取メールアカウントの悪用、社外の権威ある第三者へのなりすまし。"
    }
-  ]
+  ],
+  "image": "ismpic/fishing.jpg"
  },
  {
   "id": "c215",
@@ -4429,7 +4478,8 @@
     "tone": "robot",
     "text": "関連：SIEM＝複数機器のログを集約・相関分析して、インシデントを検知する仕組み。"
    }
-  ]
+  ],
+  "image": "ismpic/hacker1.jpg"
  },
  {
   "id": "c219",
@@ -4589,7 +4639,8 @@
     "tone": "robot",
     "text": "関連窓口：IPA（情報セキュリティ安心相談窓口）、JPCERT/CC（インシデント対応支援）、消費生活センター。"
    }
-  ]
+  ],
+  "image": "ismpic/hacker1.jpg"
  },
  {
   "id": "c227",
@@ -4629,7 +4680,8 @@
     "tone": "gal",
     "text": "困った時に相談できる、セキュリティのお助け団体だよ🆘"
    }
-  ]
+  ],
+  "image": "ismpic/不安な情シス.jpg"
  },
  {
   "id": "c229",
@@ -4789,7 +4841,8 @@
     "tone": "cynic",
     "text": "鍵を送るための安全な経路があるなら、最初からそれで送ればいいのでは？っていう永遠の問題だね。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c237",
@@ -4829,7 +4882,8 @@
     "tone": "hotblood",
     "text": "公開鍵暗号の登場が、この難問をぶち破ったんだ！！"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c239",
@@ -4869,7 +4923,8 @@
     "tone": "robot",
     "text": "鍵の数：n人で2n個（各自が公開鍵と秘密鍵のペア）。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c241",
@@ -4909,7 +4964,8 @@
     "tone": "hotblood",
     "text": "両方の強みを合わせる！最強のタッグだ！！🔥"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c243",
@@ -4949,7 +5005,8 @@
     "tone": "cynic",
     "text": "量子コンピュータが実用化されたら崩れるかもしれない。だから耐量子暗号の研究が進んでるんだよ。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c245",
@@ -4989,7 +5046,8 @@
     "tone": "gal",
     "text": "鍵が短くて軽いのに強い！省エネ系暗号だね🔋"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c247",
@@ -5029,7 +5087,8 @@
     "tone": "robot",
     "text": "ブロック長：128ビット固定。鍵長：128／192／256ビット。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c249",
@@ -5069,7 +5128,8 @@
     "tone": "cynic",
     "text": "試験では「AESはどっち？」が聞かれる。ブロック暗号ね。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c251",
@@ -5269,7 +5329,8 @@
     "tone": "gal",
     "text": "一致したら本物！違ったら改ざんか偽物！わかりやすい〜✌️"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c261",
@@ -5349,7 +5410,8 @@
     "tone": "gal",
     "text": "公開鍵の身分証！秘密鍵は絶対入ってないから覚えといて🪪"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock3.jpg"
  },
  {
   "id": "c265",
@@ -5389,7 +5451,8 @@
     "tone": "chuuni",
     "text": "全ての信頼は、ひとつの根から始まる…！"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock3.jpg"
  },
  {
   "id": "c267",
@@ -5429,7 +5492,8 @@
     "tone": "cynic",
     "text": "載るのはシリアル番号。証明書そのものや秘密鍵じゃない。ひっかけポイントだね。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock3.jpg"
  },
  {
   "id": "c269",
@@ -5509,7 +5573,8 @@
     "tone": "kansai",
     "text": "必要ならクライアント証明書で利用者側の認証もできるで。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock3.jpg"
  },
  {
   "id": "c273",
@@ -5589,7 +5654,8 @@
     "tone": "butler",
     "text": "審査が厳しいほど、運営者の身元に対する信頼性が高いということでございます。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock3.jpg"
  },
  {
   "id": "c277",
@@ -5629,7 +5695,8 @@
     "tone": "robot",
     "text": "送信ドメイン認証（SPF/DKIM）＝ドメイン単位の検証。S/MIME＝メール単位・個人単位の暗号化と署名。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock3.jpg"
  },
  {
   "id": "c279",
@@ -5789,7 +5856,8 @@
     "tone": "robot",
     "text": "代替手段：クラウドストレージの共有リンク（アクセス権限・有効期限付き）、S/MIMEなどのメール暗号化。"
    }
-  ]
+  ],
+  "image": "ismpic/malware1.jpg"
  },
  {
   "id": "c287",
@@ -5989,7 +6057,8 @@
     "tone": "gal",
     "text": "ネットワーク層で守ってくれるから、アプリ側は何もしなくていいのが楽ちん✨"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c297",
@@ -6069,7 +6138,8 @@
     "tone": "gal",
     "text": "「このアプリほんとにうちが作ったよ」っていう証明書付き！安心感違う〜"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock3.jpg"
  },
  {
   "id": "c301",
@@ -6149,7 +6219,8 @@
     "tone": "robot",
     "text": "対応：暗号アルゴリズムを容易に切り替えられる設計（クリプトアジリティ）が重要。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c305",
@@ -6229,7 +6300,8 @@
     "tone": "cynic",
     "text": "リアルタイムで中継するフィッシングサイトには破られる。万能じゃないよ。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c309",
@@ -6269,7 +6341,8 @@
     "tone": "gal",
     "text": "ないよりは全然マシ！でも選べるなら認証アプリにしよ📲"
    }
-  ]
+  ],
+  "image": "ismpic/account Lock.jpg"
  },
  {
   "id": "c311",
@@ -6309,7 +6382,8 @@
     "tone": "kansai",
     "text": "毎回違うお題に答えるから、前の答えを使い回されへんねん。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c313",
@@ -6349,7 +6423,8 @@
     "tone": "granny",
     "text": "誕生日やペットの名前はダメだよ。すぐ当てられちゃうからねぇ。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c315",
@@ -6389,7 +6464,8 @@
     "tone": "gal",
     "text": "定期変更しなくていいってマジ？ちゃんと強いのにしとけば大丈夫なんだって✨"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c317",
@@ -6429,7 +6505,8 @@
     "tone": "robot",
     "text": "注意：マスターパスワードの強度、多要素認証の有効化、信頼できる製品の選択。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c319",
@@ -6509,7 +6586,8 @@
     "tone": "kansai",
     "text": "長さは正義や。短い複雑なやつより、長いほうが強いこと多いで。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c323",
@@ -6549,7 +6627,8 @@
     "tone": "granny",
     "text": "自分の体が鍵になるんだねぇ。便利だけど、大事に扱わないとね。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c325",
@@ -6589,7 +6668,8 @@
     "tone": "kansai",
     "text": "体そのものか、クセかの違いやな。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c327",
@@ -6629,7 +6709,8 @@
     "tone": "hotblood",
     "text": "フィッシングにも強い！これが次世代の認証だ！！"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c329",
@@ -6669,7 +6750,8 @@
     "tone": "cynic",
     "text": "英語だとどっちも「Auth」で始まるから、余計にややこしい。"
    }
-  ]
+  ],
+  "image": "ismpic/code2.jpg"
  },
  {
   "id": "c331",
@@ -6909,7 +6991,8 @@
     "tone": "robot",
     "text": "対策：利用者の限定、都度の申請・承認、パスワードの都度変更、操作ログの取得とレビュー。"
    }
-  ]
+  ],
+  "image": "ismpic/code2.jpg"
  },
  {
   "id": "c343",
@@ -7149,7 +7232,8 @@
     "tone": "robot",
     "text": "例：パスワード（知識）＋SMSのコード（所持）＝二段階かつ二要素。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c355",
@@ -7269,7 +7353,8 @@
     "tone": "kansai",
     "text": "「その人はおるけど、パスワードがちゃうで」って教えたらアカンねん。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c361",
@@ -7309,7 +7394,8 @@
     "tone": "robot",
     "text": "原則：必要な通信だけを許可し、それ以外はすべて拒否（デフォルト拒否）。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock2.jpg"
  },
  {
   "id": "c363",
@@ -7349,7 +7435,8 @@
     "tone": "cynic",
     "text": "安全と速度はトレードオフ。いつものことだね。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock2.jpg"
  },
  {
   "id": "c365",
@@ -7509,7 +7596,8 @@
     "tone": "cynic",
     "text": "1台で全部守れる。1台壊れたら全部止まる。表裏一体だね。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock2.jpg"
  },
  {
   "id": "c373",
@@ -7549,7 +7637,8 @@
     "tone": "hotblood",
     "text": "バラバラの情報をつなげろ！点と点が線になった時、攻撃が見える！！"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock2.jpg"
  },
  {
   "id": "c375",
@@ -7629,7 +7718,8 @@
     "tone": "cynic",
     "text": "外部の専門業者にSOCを委託する会社も多いよ。"
    }
-  ]
+  ],
+  "image": "ismpic/office.jpg"
  },
  {
   "id": "c379",
@@ -7709,7 +7799,8 @@
     "tone": "robot",
     "text": "プロキシ＝内部の利用者の代理。リバースプロキシ＝内部のサーバの代理。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock2.jpg"
  },
  {
   "id": "c383",
@@ -8109,7 +8200,8 @@
     "tone": "cynic",
     "text": "攻撃の多くは、とっくにパッチが出ている脆弱性を狙ってる。つまり防げた攻撃なんだよね。"
    }
-  ]
+  ],
+  "image": "ismpic/code1.jpg"
  },
  {
   "id": "c403",
@@ -8229,7 +8321,8 @@
     "tone": "kansai",
     "text": "上書きばっかりしとったら、壊れたデータで全部上書きしてまうで。"
    }
-  ]
+  ],
+  "image": "ismpic/warning画面？2.jpg"
  },
  {
   "id": "c409",
@@ -8269,7 +8362,8 @@
     "tone": "robot",
     "text": "RAID0＝ストライピング（冗長性なし）。RAID1＝ミラーリング。RAID5＝パリティを分散して記録。"
    }
-  ]
+  ],
+  "image": "ismpic/warning画面？2.jpg"
  },
  {
   "id": "c411",
@@ -8909,7 +9003,8 @@
     "tone": "granny",
     "text": "戸締まりも、玄関の鍵と窓の鍵と、両方かけるものだよねぇ。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock2.jpg"
  },
  {
   "id": "c443",
@@ -8949,7 +9044,8 @@
     "tone": "cynic",
     "text": "検証してる間に攻撃される。検証しないで当てたらシステムが止まる。悩ましいね。"
    }
-  ]
+  ],
+  "image": "ismpic/code1.jpg"
  },
  {
   "id": "c445",
@@ -9669,7 +9765,8 @@
     "tone": "hotblood",
     "text": "一瞬の表示の裏に、これだけのやり取りがある！感謝しろ！！"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock1.jpg"
  },
  {
   "id": "c481",
@@ -9709,7 +9806,8 @@
     "tone": "robot",
     "text": "構成要素：方針、リスクアセスメント、リスク対応、管理策、内部監査、マネジメントレビュー、改善。"
    }
-  ]
+  ],
+  "image": "ismpic/office.jpg"
  },
  {
   "id": "c483",
@@ -9789,7 +9887,8 @@
     "tone": "butler",
     "text": "方針は組織内に周知し、必要に応じて利害関係者にも入手可能にしておくものでございます。"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c487",
@@ -10069,7 +10168,8 @@
     "tone": "gal",
     "text": "「うちはこの対策やります、これはやりません、理由はこれ！」って宣言する書類📝"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c501",
@@ -10309,7 +10409,8 @@
     "tone": "butler",
     "text": "監査員は、自らの業務を監査しないよう選定されるのが原則でございます。"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c513",
@@ -10349,7 +10450,8 @@
     "tone": "robot",
     "text": "インプット：前回の処置状況、内外の課題の変化、監査結果、インシデント、改善の機会など。"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c515",
@@ -10429,7 +10531,8 @@
     "tone": "hotblood",
     "text": "慌てるな！順番を守れ！まずは被害を広げないことだ！！"
    }
-  ]
+  ],
+  "image": "ismpic/不安な情シス.jpg"
  },
  {
   "id": "c519",
@@ -10509,7 +10612,8 @@
     "tone": "granny",
     "text": "困ったら一人で抱えずに、すぐ上の人に相談するんだよ。"
    }
-  ]
+  ],
+  "image": "ismpic/不安な情シス.jpg"
  },
  {
   "id": "c523",
@@ -10989,7 +11093,8 @@
     "tone": "kansai",
     "text": "個人情報を大事にしとるでっていう証明やな。"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c547",
@@ -11189,7 +11294,8 @@
     "tone": "robot",
     "text": "関連：CIO＝最高情報責任者、CPO＝最高プライバシー責任者。"
    }
-  ]
+  ],
+  "image": "ismpic/office.jpg"
  },
  {
   "id": "c557",
@@ -11229,7 +11335,8 @@
     "tone": "kansai",
     "text": "情シスだけで決めたらアカンことを、全社で話し合う場やな。"
    }
-  ]
+  ],
+  "image": "ismpic/office.jpg"
  },
  {
   "id": "c559",
@@ -11309,7 +11416,8 @@
     "tone": "cynic",
     "text": "年1回の動画を流し見るだけの研修、効果あると思う？"
    }
-  ]
+  ],
+  "image": "ismpic/office.jpg"
  },
  {
   "id": "c563",
@@ -11389,7 +11497,8 @@
     "tone": "gal",
     "text": "防犯カメラが逆に乗っ取られてるとか笑えない😱 パスワード変えよ！"
    }
-  ]
+  ],
+  "image": "ismpic/malware2.jpg"
  },
  {
   "id": "c567",
@@ -11469,7 +11578,8 @@
     "tone": "cynic",
     "text": "隠して後でバレるのが一番ダメージが大きい。いつの時代もね。"
    }
-  ]
+  ],
+  "image": "ismpic/不安な情シス.jpg"
  },
  {
   "id": "c571",
@@ -11549,7 +11659,8 @@
     "tone": "robot",
     "text": "関連：ISO/IEC 27017＝クラウドサービスの情報セキュリティ管理策のガイドライン。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock3.jpg"
  },
  {
   "id": "c575",
@@ -11589,7 +11700,8 @@
     "tone": "cynic",
     "text": "数字まで丸暗記しなくてもいいけど、4つのテーマは押さえておこう。"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c577",
@@ -11669,7 +11781,8 @@
     "tone": "cynic",
     "text": "書類を作ること自体が目的になったら本末転倒。運用の証拠として使えてこそだよ。"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c581",
@@ -12189,7 +12302,8 @@
     "tone": "hotblood",
     "text": "4つの視点で全方位から守れ！一つも欠かすな！！"
    }
-  ]
+  ],
+  "image": "ismpic/office.jpg"
  },
  {
   "id": "c607",
@@ -12389,7 +12503,8 @@
     "tone": "robot",
     "text": "規制：利用目的の限定、提供の制限、収集・保管の制限、本人確認の義務（番号確認＋身元確認）。"
    }
-  ]
+  ],
+  "image": "ismpic/society.jpg"
  },
  {
   "id": "c617",
@@ -12469,7 +12584,8 @@
     "tone": "hotblood",
     "text": "罠を仕掛けた時点で犯罪だ！甘く見るな！！"
    }
-  ]
+  ],
+  "image": "ismpic/fishing.jpg"
  },
  {
   "id": "c621",
@@ -12669,7 +12785,8 @@
     "tone": "granny",
     "text": "電気や水道が止まったら、みんな困っちゃうからねぇ。"
    }
-  ]
+  ],
+  "image": "ismpic/society.jpg"
  },
  {
   "id": "c631",
@@ -13469,7 +13586,8 @@
     "tone": "robot",
     "text": "特徴：域外適用、データポータビリティ権、忘れられる権利（消去権）、72時間以内の侵害通知。"
    }
-  ]
+  ],
+  "image": "ismpic/society.jpg"
  },
  {
   "id": "c671",
@@ -13709,7 +13827,8 @@
     "tone": "granny",
     "text": "法律に書いてなくても、人として恥ずかしいことはしちゃいけないよ。"
    }
-  ]
+  ],
+  "image": "ismpic/society.jpg"
  },
  {
   "id": "c683",
@@ -13909,7 +14028,8 @@
     "tone": "kansai",
     "text": "漏えいの報告先はここやで。覚えときや。"
    }
-  ]
+  ],
+  "image": "ismpic/不安な情シス.jpg"
  },
  {
   "id": "c693",
@@ -13949,7 +14069,8 @@
     "tone": "robot",
     "text": "報告：速報（おおむね3〜5日以内）→ 確報（30日以内、不正目的の場合は60日以内）。"
    }
-  ]
+  ],
+  "image": "ismpic/不安な情シス.jpg"
  },
  {
   "id": "c695",
@@ -14069,7 +14190,8 @@
     "tone": "robot",
     "text": "監査技法例：ウォークスルー法、突合・照合法、テストデータ法、CAAT（コンピュータ支援監査技法）。"
    }
-  ]
+  ],
+  "image": "ismpic/code2.jpg"
  },
  {
   "id": "c701",
@@ -14109,7 +14231,8 @@
     "tone": "kansai",
     "text": "「なんでその結論になったか」を説明できるようにしとくんや。"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c703",
@@ -14189,7 +14312,8 @@
     "tone": "kansai",
     "text": "会社がちゃんと回るように、ルールとチェックを組み込むことやな。"
    }
-  ]
+  ],
+  "image": "ismpic/office.jpg"
  },
  {
   "id": "c707",
@@ -14269,7 +14393,8 @@
     "tone": "robot",
     "text": "関連：IT統制には、IT全社的統制、IT全般統制、IT業務処理統制がある。"
    }
-  ]
+  ],
+  "image": "ismpic/openoffice.jpg"
  },
  {
   "id": "c711",
@@ -14549,7 +14674,8 @@
     "tone": "robot",
     "text": "形態：中央サービスデスク、ローカルサービスデスク、バーチャルサービスデスク、フォロー・ザ・サン。"
    }
-  ]
+  ],
+  "image": "ismpic/openoffice.jpg"
  },
  {
   "id": "c725",
@@ -15109,7 +15235,8 @@
     "tone": "gal",
     "text": "開発と運用とセキュリティ、みんな仲良く一緒にやろって話〜🤝"
    }
-  ]
+  ],
+  "image": "ismpic/openoffice.jpg"
  },
  {
   "id": "c753",
@@ -16069,7 +16196,8 @@
     "tone": "gal",
     "text": "名前がいちいちクセ強い〜🐄 金のなる木は稼ぎ頭ね💰"
    }
-  ]
+  ],
+  "image": "ismpic/society.jpg"
  },
  {
   "id": "c801",
@@ -16709,7 +16837,8 @@
     "tone": "cynic",
     "text": "「流行ってるから導入しよう」は戦略じゃないよね。"
    }
-  ]
+  ],
+  "image": "ismpic/society.jpg"
  },
  {
   "id": "c833",
@@ -17389,7 +17518,8 @@
     "tone": "granny",
     "text": "世の中のためになることをすると、巡り巡って自分に返ってくるんだよ。"
    }
-  ]
+  ],
+  "image": "ismpic/society.jpg"
  },
  {
   "id": "c867",
@@ -17709,7 +17839,8 @@
     "tone": "hotblood",
     "text": "誰一人置いていくな！それがデジタル社会の責任だ！！"
    }
-  ]
+  ],
+  "image": "ismpic/society.jpg"
  },
  {
   "id": "c883",
@@ -17909,7 +18040,8 @@
     "tone": "gal",
     "text": "小さくてもそこでは一番！みたいな戦い方🐜"
    }
-  ]
+  ],
+  "image": "ismpic/society.jpg"
  },
  {
   "id": "c893",
@@ -18309,7 +18441,8 @@
     "tone": "gal",
     "text": "見せない・変えさせない・止めない、それぞれに対策がある✌️"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock3.jpg"
  },
  {
   "id": "c913",
@@ -18469,7 +18602,8 @@
     "tone": "robot",
     "text": "主な機能：データ定義、データ操作、同時実行制御、障害回復、セキュリティ（アクセス制御）。"
    }
-  ]
+  ],
+  "image": "ismpic/code2.jpg"
  },
  {
   "id": "c921",
@@ -18669,7 +18803,8 @@
     "tone": "kansai",
     "text": "巻き戻すんがロールバック、早送りで追いつくんがロールフォワードや。"
    }
-  ]
+  ],
+  "image": "ismpic/code2.jpg"
  },
  {
   "id": "c931",
@@ -18709,7 +18844,8 @@
     "tone": "robot",
     "text": "例：GRANT SELECT ON 顧客表 TO 担当者A;"
    }
-  ]
+  ],
+  "image": "ismpic/code2.jpg"
  },
  {
   "id": "c933",
@@ -18829,7 +18965,8 @@
     "tone": "robot",
     "text": "チェックポイント＝メモリ上の更新内容をディスクに書き出す時点。回復処理の起点になる。"
    }
-  ]
+  ],
+  "image": "ismpic/code2.jpg"
  },
  {
   "id": "c939",
@@ -18869,7 +19006,8 @@
     "tone": "robot",
     "text": "対策：VPN機器のパッチ適用、RDPをインターネットに公開しない、多要素認証、不要なアカウントの削除。"
    }
-  ]
+  ],
+  "image": "ismpic/warning画面？2.jpg"
  },
  {
   "id": "c941",
@@ -18909,7 +19047,8 @@
     "tone": "hotblood",
     "text": "外から丸見えの入口は、即座に閉じろ！！"
    }
-  ]
+  ],
+  "image": "ismpic/warning画面？2.jpg"
  },
  {
   "id": "c943",
@@ -18949,7 +19088,8 @@
     "tone": "granny",
     "text": "読み取ったら、すぐに開かずに、どこに飛ぶのかよく見るんだよ。"
    }
-  ]
+  ],
+  "image": "ismpic/fishing.jpg"
  },
  {
   "id": "c945",
@@ -18989,7 +19129,8 @@
     "tone": "chuuni",
     "text": "偽りの顔、偽りの声…真実を見抜く目が問われている…！"
    }
-  ]
+  ],
+  "image": "ismpic/詐欺電話.jpg"
  },
  {
   "id": "c947",
@@ -19109,7 +19250,8 @@
     "tone": "kansai",
     "text": "攻撃ばっかり気にして、足元のうっかりを忘れたらアカンで。"
    }
-  ]
+  ],
+  "image": "ismpic/焦る情シス.jpg"
  },
  {
   "id": "c953",
@@ -19149,7 +19291,8 @@
     "tone": "cynic",
     "text": "「明日になったら出てくるかも」で一晩待つのが、一番まずいパターン。"
    }
-  ]
+  ],
+  "image": "ismpic/padlock.jpg"
  },
  {
   "id": "c955",
@@ -19309,7 +19452,8 @@
     "tone": "kansai",
     "text": "更新するんやったら、設定画面から自分でやるんが一番安全やで。"
    }
-  ]
+  ],
+  "image": "ismpic/code1.jpg"
  },
  {
   "id": "c963",
@@ -19469,7 +19613,8 @@
     "tone": "robot",
     "text": "項目例：不要なポートの閉鎖、デフォルトパスワードの変更、ログの有効化、権限の最小化。"
    }
-  ]
+  ],
+  "image": "ismpic/code1.jpg"
  },
  {
   "id": "c971",
@@ -19509,7 +19654,8 @@
     "tone": "cynic",
     "text": "「何のために動いてるか誰も知らないサービス」が一番危ない。"
    }
-  ]
+  ],
+  "image": "ismpic/Security Lock2.jpg"
  },
  {
   "id": "c973",
@@ -19629,7 +19775,8 @@
     "tone": "kansai",
     "text": "システム監査がシステム全般、情報セキュリティ監査はセキュリティに絞った監査や。"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c979",
@@ -19669,7 +19816,8 @@
     "tone": "cynic",
     "text": "10年前のポリシーに「フロッピーディスクの取り扱い」が残ってる会社、まだあるらしいよ。"
    }
-  ]
+  ],
+  "image": "ismpic/office binder.jpg"
  },
  {
   "id": "c981",
@@ -19749,7 +19897,8 @@
     "tone": "gal",
     "text": "一回取ったら終わりじゃなくて、毎年チェックされるんだよ〜🏅"
    }
-  ]
+  ],
+  "image": "ismpic/account Lock.jpg"
  },
  {
   "id": "c985",
@@ -19869,7 +20018,8 @@
     "tone": "cynic",
     "text": "経営者が知らないところで起きたリスクは、経営者が知らないところで大きくなる。"
    }
-  ]
+  ],
+  "image": "ismpic/不安な情シス.jpg"
  },
  {
   "id": "c991",
