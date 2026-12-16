@@ -32,6 +32,7 @@
 
 - `image` は任意。`ismpic/` などの画像パスを入れるとカードに画像が付く（横長 1.91:1 で切り抜き表示）
 - `author` は任意。`app.js` の `EXTRA_AUTHORS` のキー（`kusonemui` など）か、元の12アカウントのハンドル（`juken_a` など）を書くと、そのアカウントの投稿になる
+- `likes` は任意。カードに表示するファボ数の初期値（試験での出題頻度の目安。頻出ほど大きい）
 - `id` は一意にする（view数・メモ・リストは id で保存されるので、後から変えない）
 - `tone` に使える値: `teacher` `gal` `cynic` `hotblood` `kansai` `butler` `chuuni` `granny` `robot`
   （増やすときは `app.js` の `TONES` に追加。未登録の tone は「名無し」で表示される）
