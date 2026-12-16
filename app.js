@@ -111,7 +111,10 @@ function fmtAgo(ts) {
   return `${d.getMonth() + 1}月${d.getDate()}日`;
 }
 function authorOf(card) {
-  return EXTRA_AUTHORS[card.author] || AUTHORS[hash(card.id) % AUTHORS.length];
+  // author は雑談アカウントのキー、または元の12アカウントのハンドル（juken_a など）
+  return EXTRA_AUTHORS[card.author]
+    || AUTHORS.find((a) => a.handle === card.author)
+    || AUTHORS[hash(card.id) % AUTHORS.length];
 }
 const memosOf = (id) => state.memos[id] || [];
 const replyCount = (card) => (card.replies?.length || 0) + memosOf(card.id).length;

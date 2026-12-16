@@ -21291,5 +21291,635 @@
     "text": "タッチパネルで頼も🍣"
    }
   ]
+ },
+ {
+  "id": "c1052",
+  "category": "雑談",
+  "author": "juken_a",
+  "text": "あ",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "cynic",
+    "text": "何か言いかけてやめたね。"
+   },
+   {
+    "tone": "gal",
+    "text": "どしたの〜？"
+   },
+   {
+    "tone": "robot",
+    "text": "解析結果：意味なし。"
+   }
+  ]
+ },
+ {
+  "id": "c1053",
+  "category": "雑談",
+  "author": "juken_a",
+  "text": "消しゴムのカバー、全部はずした",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "なんでやねん。"
+   },
+   {
+    "tone": "granny",
+    "text": "なくさないようにするんだよ。"
+   },
+   {
+    "tone": "cynic",
+    "text": "報告の必要性がまったくない。"
+   }
+  ]
+ },
+ {
+  "id": "c1054",
+  "category": "雑談",
+  "author": "juken_a",
+  "text": "今日って何曜日だっけ",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "robot",
+    "text": "回答：カレンダーを参照してください。"
+   },
+   {
+    "tone": "gal",
+    "text": "わかんない〜😂"
+   },
+   {
+    "tone": "cynic",
+    "text": "スマホの画面に書いてあるよ。"
+   }
+  ]
+ },
+ {
+  "id": "c1055",
+  "category": "雑談",
+  "author": "sg_benkyo",
+  "text": "机の上のペンが3本とも青だった",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "統一感あってええやん。"
+   },
+   {
+    "tone": "cynic",
+    "text": "そうなんだ、としか言えない。"
+   },
+   {
+    "tone": "gal",
+    "text": "青推しじゃん🔵"
+   }
+  ]
+ },
+ {
+  "id": "c1056",
+  "category": "雑談",
+  "author": "sg_benkyo",
+  "text": "ぬるい麦茶",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "granny",
+    "text": "冷やしておくんだよ。"
+   },
+   {
+    "tone": "chuuni",
+    "text": "ぬるき琥珀の雫…"
+   },
+   {
+    "tone": "cynic",
+    "text": "名詞だけで投稿するの、潔いね。"
+   }
+  ]
+ },
+ {
+  "id": "c1057",
+  "category": "雑談",
+  "author": "sg_benkyo",
+  "text": "うどんとそばって、どっちが長い？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "測ったことないわ。"
+   },
+   {
+    "tone": "robot",
+    "text": "回答：個体差があります。"
+   },
+   {
+    "tone": "gal",
+    "text": "考えたことなかった〜🍜"
+   }
+  ]
+ },
+ {
+  "id": "c1058",
+  "category": "雑談",
+  "author": "joshis_new",
+  "text": "会社のエレベーター、今日は3階で止まらなかった",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "cynic",
+    "text": "3階の人が呼ばなかっただけだね。"
+   },
+   {
+    "tone": "kansai",
+    "text": "そらそうや。"
+   },
+   {
+    "tone": "granny",
+    "text": "階段も体にいいよ。"
+   }
+  ]
+ },
+ {
+  "id": "c1059",
+  "category": "雑談",
+  "author": "joshis_new",
+  "text": "プリンターの横に置いてある観葉植物の名前、誰も知らない",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "gal",
+    "text": "名前つけちゃお🌿"
+   },
+   {
+    "tone": "kansai",
+    "text": "ポトスちゃうか知らんけど。"
+   },
+   {
+    "tone": "cynic",
+    "text": "情シスも資産管理してない資産。"
+   }
+  ]
+ },
+ {
+  "id": "c1060",
+  "category": "雑談",
+  "author": "joshis_new",
+  "text": "社内の自販機の「あったか〜い」っていつから？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "robot",
+    "text": "回答：不明。"
+   },
+   {
+    "tone": "granny",
+    "text": "寒くなってきたらだよ。"
+   },
+   {
+    "tone": "cynic",
+    "text": "誰も気にしてないけど、たしかに謎だね。"
+   }
+  ]
+ },
+ {
+  "id": "c1061",
+  "category": "雑談",
+  "author": "asakatsu_sg",
+  "text": "朝5時に起きたので、もう一回寝ます",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "hotblood",
+    "text": "起きろ！！…いや、寝てもいいか！！"
+   },
+   {
+    "tone": "cynic",
+    "text": "朝活の定義が揺らいでいる。"
+   },
+   {
+    "tone": "gal",
+    "text": "二度寝が一番気持ちいいやつ😴"
+   }
+  ]
+ },
+ {
+  "id": "c1062",
+  "category": "雑談",
+  "author": "asakatsu_sg",
+  "text": "窓の外にハトが2羽いる。1羽増えた",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "増えたんかい。"
+   },
+   {
+    "tone": "granny",
+    "text": "ハトさんも朝が早いねぇ。"
+   },
+   {
+    "tone": "robot",
+    "text": "観測結果：ハト3羽。"
+   }
+  ]
+ },
+ {
+  "id": "c1063",
+  "category": "雑談",
+  "author": "asakatsu_sg",
+  "text": "朝ごはんにパンを食べた人、手を挙げて",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "gal",
+    "text": "🙋‍♀️"
+   },
+   {
+    "tone": "kansai",
+    "text": "ご飯派や。"
+   },
+   {
+    "tone": "cynic",
+    "text": "SNSで手を挙げても見えないよ。"
+   }
+  ]
+ },
+ {
+  "id": "c1064",
+  "category": "雑談",
+  "author": "tsukin_anki",
+  "text": "電車の向かいの人、ずっと同じ駅で降りるけどしゃべったことない",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "cynic",
+    "text": "これからもしゃべらないと思う。"
+   },
+   {
+    "tone": "granny",
+    "text": "毎朝会うのも縁だねぇ。"
+   },
+   {
+    "tone": "gal",
+    "text": "ちょっとドキドキするやつ〜"
+   }
+  ]
+ },
+ {
+  "id": "c1065",
+  "category": "雑談",
+  "author": "tsukin_anki",
+  "text": "今日の電車、なんか揺れた気がする",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "電車は揺れるもんや。"
+   },
+   {
+    "tone": "robot",
+    "text": "判定：通常の揺れ。"
+   },
+   {
+    "tone": "cynic",
+    "text": "気がする、で終わった。"
+   }
+  ]
+ },
+ {
+  "id": "c1066",
+  "category": "雑談",
+  "author": "tsukin_anki",
+  "text": "吊り革って、なんで丸と三角があるの？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "robot",
+    "text": "回答：諸説あります。"
+   },
+   {
+    "tone": "kansai",
+    "text": "握りやすさちゃうか。知らんけど。"
+   },
+   {
+    "tone": "granny",
+    "text": "いろんな人が使うからだろうねぇ。"
+   }
+  ]
+ },
+ {
+  "id": "c1067",
+  "category": "雑談",
+  "author": "kakomon_zombie",
+  "text": "うぉぉ…",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "chuuni",
+    "text": "何かに目覚めたか…"
+   },
+   {
+    "tone": "gal",
+    "text": "ゾンビ化進んでる〜🧟"
+   },
+   {
+    "tone": "cynic",
+    "text": "ゾンビの鳴き声としては正しい。"
+   }
+  ]
+ },
+ {
+  "id": "c1068",
+  "category": "雑談",
+  "author": "kakomon_zombie",
+  "text": "冷蔵庫あけたら何を取りに来たか忘れた",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "あるあるやな。"
+   },
+   {
+    "tone": "granny",
+    "text": "年をとるとよくあることだよ。"
+   },
+   {
+    "tone": "cynic",
+    "text": "冷蔵庫の前で棒立ちするゾンビ。"
+   }
+  ]
+ },
+ {
+  "id": "c1069",
+  "category": "雑談",
+  "author": "kakomon_zombie",
+  "text": "しいたけって、なんでしいたけって名前なの？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "robot",
+    "text": "回答：椎の木に生えるため、と言われています。"
+   },
+   {
+    "tone": "kansai",
+    "text": "急に何やねん。"
+   },
+   {
+    "tone": "gal",
+    "text": "知らなかった〜🍄"
+   }
+  ]
+ },
+ {
+  "id": "c1070",
+  "category": "雑談",
+  "author": "gokaku_shitai",
+  "text": "コンビニでお箸を2膳もらった。1人なのに",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "cynic",
+    "text": "店員さんの優しさか、ミスか。"
+   },
+   {
+    "tone": "gal",
+    "text": "ラッキーじゃん🥢"
+   },
+   {
+    "tone": "granny",
+    "text": "とっておけば使えるよ。"
+   }
+  ]
+ },
+ {
+  "id": "c1071",
+  "category": "雑談",
+  "author": "gokaku_shitai",
+  "text": "靴下の左右が違う色だった。今気づいた",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "夕方に気づくやつや。"
+   },
+   {
+    "tone": "gal",
+    "text": "おしゃれってことにしよ🧦"
+   },
+   {
+    "tone": "cynic",
+    "text": "誰も見てないから大丈夫。"
+   }
+  ]
+ },
+ {
+  "id": "c1072",
+  "category": "雑談",
+  "author": "ipa_fan",
+  "text": "今日の空、なんか水色だった",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "granny",
+    "text": "いい天気だったんだねぇ。"
+   },
+   {
+    "tone": "cynic",
+    "text": "空はだいたい水色だよ。"
+   },
+   {
+    "tone": "gal",
+    "text": "エモい〜🩵"
+   }
+  ]
+ },
+ {
+  "id": "c1073",
+  "category": "雑談",
+  "author": "ipa_fan",
+  "text": "カレーって2日目の方がおいしいって本当？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "ほんまや。"
+   },
+   {
+    "tone": "granny",
+    "text": "味がしみるからねぇ。"
+   },
+   {
+    "tone": "robot",
+    "text": "回答：個人の感想です。"
+   }
+  ]
+ },
+ {
+  "id": "c1074",
+  "category": "雑談",
+  "author": "somu_hito",
+  "text": "ホッチキスの針、ちょうど切れた",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "補充しとき。"
+   },
+   {
+    "tone": "cynic",
+    "text": "総務あるある。"
+   },
+   {
+    "tone": "granny",
+    "text": "予備は引き出しにあるかい？"
+   }
+  ]
+ },
+ {
+  "id": "c1075",
+  "category": "雑談",
+  "author": "somu_hito",
+  "text": "会議室Bのホワイトボードのペン、全部かすれてる",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "cynic",
+    "text": "誰も捨てないで戻すからね。"
+   },
+   {
+    "tone": "gal",
+    "text": "あれまじイラッとする〜"
+   },
+   {
+    "tone": "kansai",
+    "text": "総務さんの永遠の敵や。"
+   }
+  ]
+ },
+ {
+  "id": "c1076",
+  "category": "雑談",
+  "author": "yorugata_sg",
+  "text": "夜中に急にプリン食べたくなった。ない",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "granny",
+    "text": "明日買えばいいよ。"
+   },
+   {
+    "tone": "cynic",
+    "text": "冷蔵庫を開けても、ないものはない。"
+   },
+   {
+    "tone": "gal",
+    "text": "そういう時に限ってないんだよね〜🍮"
+   }
+  ]
+ },
+ {
+  "id": "c1077",
+  "category": "雑談",
+  "author": "yorugata_sg",
+  "text": "夜中の3時って、朝？夜？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "chuuni",
+    "text": "闇と光の狭間…"
+   },
+   {
+    "tone": "robot",
+    "text": "回答：定義によります。"
+   },
+   {
+    "tone": "kansai",
+    "text": "寝とったらどっちでもええねん。"
+   }
+  ]
+ },
+ {
+  "id": "c1078",
+  "category": "雑談",
+  "author": "risk_hoyu",
+  "text": "傘を持ってきたのに、晴れた",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "cynic",
+    "text": "リスク保有ではなく、リスク回避が空振りしたね。"
+   },
+   {
+    "tone": "gal",
+    "text": "それが一番安心だよ☂️"
+   },
+   {
+    "tone": "granny",
+    "text": "備えあれば憂いなしだよ。"
+   }
+  ]
+ },
+ {
+  "id": "c1079",
+  "category": "雑談",
+  "author": "risk_hoyu",
+  "text": "新しいボールペン買った。書きやすい",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "ええやん。"
+   },
+   {
+    "tone": "gal",
+    "text": "文房具新しいと気分上がる〜✏️"
+   },
+   {
+    "tone": "cynic",
+    "text": "それで勉強が進むといいね。"
+   }
+  ]
+ },
+ {
+  "id": "c1080",
+  "category": "雑談",
+  "author": "zerotrust_taro",
+  "text": "今日は何も信じずに、ただ昼寝をした",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "chuuni",
+    "text": "全てを疑い、眠る…それが我が道…"
+   },
+   {
+    "tone": "cynic",
+    "text": "名前の割に、昼寝はしっかり信頼してる。"
+   },
+   {
+    "tone": "gal",
+    "text": "昼寝は信じていいよ😪"
+   }
+  ]
+ },
+ {
+  "id": "c1081",
+  "category": "雑談",
+  "author": "zerotrust_taro",
+  "text": "自分の家の冷蔵庫の中身、信頼していいと思う？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "cynic",
+    "text": "賞味期限は確認したほうがいい。"
+   },
+   {
+    "tone": "granny",
+    "text": "匂いをかいでみるんだよ。"
+   },
+   {
+    "tone": "kansai",
+    "text": "奥のほうのやつは信用したらアカンで。"
+   }
+  ]
  }
 ]
