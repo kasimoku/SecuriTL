@@ -20220,5 +20220,1076 @@
     "text": "2本引いたつもりが、同じ電柱を通ってて両方切れた。そういう話もあるよ。"
    }
   ]
+ },
+ {
+  "id": "c1001",
+  "category": "雑談",
+  "author": "kusonemui",
+  "text": "ねむい",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "睡眠も学習の一部です。寝ましょう。"
+   },
+   {
+    "tone": "gal",
+    "text": "わかる〜😪 うちもねむい"
+   },
+   {
+    "tone": "cynic",
+    "text": "140文字使えるのに3文字。潔いね。"
+   }
+  ]
+ },
+ {
+  "id": "c1002",
+  "category": "雑談",
+  "author": "kusonemui",
+  "text": "昨日8時間寝たのにねむいのなんで？？？睡眠の可用性が低すぎる",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "可用性ではなく、単に睡眠の質の問題かもしれません。"
+   },
+   {
+    "tone": "kansai",
+    "text": "寝すぎてもねむなるねん。人間ってそういうもんや。"
+   },
+   {
+    "tone": "robot",
+    "text": "推定原因：スマホ。"
+   }
+  ]
+ },
+ {
+  "id": "c1003",
+  "category": "雑談",
+  "author": "kusonemui",
+  "text": "午後の会議で寝ない方法ある？？？？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "granny",
+    "text": "前の晩に早く寝るんだよ。"
+   },
+   {
+    "tone": "cynic",
+    "text": "会議を減らせばいい。根本対策だよ。"
+   },
+   {
+    "tone": "hotblood",
+    "text": "立て！立って聞け！！"
+   }
+  ]
+ },
+ {
+  "id": "c1004",
+  "category": "雑談",
+  "author": "kusonemui",
+  "text": "起きたら11時だった。午前中という概念、消失",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "gal",
+    "text": "それ休日なら勝ち組だよ✌️"
+   },
+   {
+    "tone": "cynic",
+    "text": "平日じゃないことを祈ってる。"
+   },
+   {
+    "tone": "chuuni",
+    "text": "時の流れすら我を置いていく…"
+   }
+  ]
+ },
+ {
+  "id": "c1005",
+  "category": "雑談",
+  "author": "sushi",
+  "text": "寿司食うンゴwww",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "ええなぁ。何食べたん？"
+   },
+   {
+    "tone": "gal",
+    "text": "ずるい〜🍣 うちも行きたい"
+   },
+   {
+    "tone": "cynic",
+    "text": "報告ありがとう。で、勉強は？"
+   }
+  ]
+ },
+ {
+  "id": "c1006",
+  "category": "雑談",
+  "author": "sushi",
+  "text": "勝鬨で寿司食ったったwww 大トロうますぎて情報セキュリティのこと全部忘れたンゴ",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "大トロのせいにしないでください。復習しましょう。"
+   },
+   {
+    "tone": "kansai",
+    "text": "勝鬨で大トロとか、ええ休日やないか。"
+   },
+   {
+    "tone": "cynic",
+    "text": "もともと覚えてなかった説。"
+   }
+  ]
+ },
+ {
+  "id": "c1007",
+  "category": "雑談",
+  "author": "sushi",
+  "text": "回転寿司で一番うまいネタ何？？？（真剣）",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "そらサーモンやろ。異論は認めへん。"
+   },
+   {
+    "tone": "granny",
+    "text": "玉子が一番だよ。お店の腕がわかるからねぇ。"
+   },
+   {
+    "tone": "robot",
+    "text": "統計的回答：サーモン。"
+   }
+  ]
+ },
+ {
+  "id": "c1008",
+  "category": "雑談",
+  "author": "sushi",
+  "text": "寿司屋の湯呑みに魚へんの漢字いっぱい書いてあるの、あれ平文で書いてあるから機密性ゼロンゴ",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "秘匿する必要のない情報なので、問題ありません。"
+   },
+   {
+    "tone": "gal",
+    "text": "寿司屋で機密性考えてるの草🍣"
+   },
+   {
+    "tone": "cynic",
+    "text": "湯呑みを暗号化したら誰も読めなくて意味ないよね。"
+   }
+  ]
+ },
+ {
+  "id": "c1009",
+  "category": "雑談",
+  "author": "teiji",
+  "text": "定時まであと3時間12分",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "hotblood",
+    "text": "その3時間で過去問20問解けるぞ！！"
+   },
+   {
+    "tone": "cynic",
+    "text": "仕事のカウントダウンをする社会人、だいたい仕事が進んでない。"
+   },
+   {
+    "tone": "gal",
+    "text": "秒数まで数え始めたら末期だよ〜"
+   }
+  ]
+ },
+ {
+  "id": "c1010",
+  "category": "雑談",
+  "author": "teiji",
+  "text": "定時で帰ることこそ、可用性を守ることである（自分の）",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "自分の可用性守るのも大事やで。"
+   },
+   {
+    "tone": "granny",
+    "text": "体が資本だからねぇ。早く帰って休むんだよ。"
+   },
+   {
+    "tone": "cynic",
+    "text": "稼働率100%の人間はいないからね。"
+   }
+  ]
+ },
+ {
+  "id": "c1011",
+  "category": "雑談",
+  "author": "teiji",
+  "text": "17:59に話しかけてくる上司ってなんなの？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "cynic",
+    "text": "それは攻撃。タイミング攻撃だね。"
+   },
+   {
+    "tone": "gal",
+    "text": "最悪〜😇 聞こえないふりしよ"
+   },
+   {
+    "tone": "chuuni",
+    "text": "定刻直前に現れる刺客…！"
+   }
+  ]
+ },
+ {
+  "id": "c1012",
+  "category": "雑談",
+  "author": "futon",
+  "text": "布団から出られない。重力が強すぎる",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "granny",
+    "text": "寒い日はそうだよねぇ。ゆっくり起きなさい。"
+   },
+   {
+    "tone": "hotblood",
+    "text": "気合いだ！！布団を蹴り飛ばせ！！"
+   },
+   {
+    "tone": "kansai",
+    "text": "布団の中で過去問できるアプリあるやろ。これや。"
+   }
+  ]
+ },
+ {
+  "id": "c1013",
+  "category": "雑談",
+  "author": "futon",
+  "text": "布団の中でこのアプリ見てる。これは勉強なので実質起きてる",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "姿勢はともかく、勉強しているなら良いことです。"
+   },
+   {
+    "tone": "gal",
+    "text": "天才の発想じゃん✨"
+   },
+   {
+    "tone": "cynic",
+    "text": "寝落ちしたらviewが増えないよ。"
+   }
+  ]
+ },
+ {
+  "id": "c1014",
+  "category": "雑談",
+  "author": "genkai",
+  "text": "今月の残業時間、数えるのやめた",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "36協定の上限を超えていないか、確認しましょう。"
+   },
+   {
+    "tone": "kansai",
+    "text": "数えんかったらアカン。体壊すで。"
+   },
+   {
+    "tone": "granny",
+    "text": "無理しちゃダメだよ。ちゃんと休むんだよ。"
+   }
+  ]
+ },
+ {
+  "id": "c1015",
+  "category": "雑談",
+  "author": "genkai",
+  "text": "会社のパスワードの有効期限が切れるたびに末尾の数字を1増やしてる。今42",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "定期変更で規則的に変えるのは、まさに避けるべきパターンです。"
+   },
+   {
+    "tone": "cynic",
+    "text": "43を当てるのに天才は要らないね。"
+   },
+   {
+    "tone": "robot",
+    "text": "推定される次回パスワード：●●●●43。"
+   }
+  ]
+ },
+ {
+  "id": "c1016",
+  "category": "雑談",
+  "author": "genkai",
+  "text": "休日って何するものだっけ",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "gal",
+    "text": "寝て食べて推し見る日だよ〜✌️"
+   },
+   {
+    "tone": "granny",
+    "text": "ゆっくり休む日だよ。"
+   },
+   {
+    "tone": "hotblood",
+    "text": "勉強だ！！…と言いたいが、まず休め！！"
+   }
+  ]
+ },
+ {
+  "id": "c1017",
+  "category": "雑談",
+  "author": "neko",
+  "text": "猫がキーボードの上に乗ってきて「;;;;;;;;;;;;;」って入力された。これがSQLインジェクションか",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "違います。ただの猫です。"
+   },
+   {
+    "tone": "gal",
+    "text": "猫ちゃんかわいすぎる🐈"
+   },
+   {
+    "tone": "kansai",
+    "text": "エスケープ処理しとったら大丈夫や。猫も含めてな。"
+   }
+  ]
+ },
+ {
+  "id": "c1018",
+  "category": "雑談",
+  "author": "neko",
+  "text": "猫にPCの画面ロックされた。肉球認証",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "cynic",
+    "text": "生体認証の新しい形だね。他人受入率は高そう。"
+   },
+   {
+    "tone": "granny",
+    "text": "猫ちゃんも心配して見張ってくれてるんだねぇ。"
+   },
+   {
+    "tone": "gal",
+    "text": "肉球認証ほしい〜🐾"
+   }
+  ]
+ },
+ {
+  "id": "c1019",
+  "category": "雑談",
+  "author": "neko",
+  "text": "猫って脆弱性ある？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "robot",
+    "text": "回答：ちゅ〜る。"
+   },
+   {
+    "tone": "kansai",
+    "text": "ちゅ〜る見せたら一発で陥落や。"
+   },
+   {
+    "tone": "cynic",
+    "text": "ソーシャルエンジニアリングにめちゃくちゃ弱いよ。"
+   }
+  ]
+ },
+ {
+  "id": "c1020",
+  "category": "雑談",
+  "author": "cupmen",
+  "text": "深夜2時のカップ麺、背徳の味がする",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "granny",
+    "text": "体に悪いよ。ほどほどにね。"
+   },
+   {
+    "tone": "gal",
+    "text": "それが一番おいしいやつ🍜"
+   },
+   {
+    "tone": "cynic",
+    "text": "背徳感は無料のトッピングだからね。"
+   }
+  ]
+ },
+ {
+  "id": "c1021",
+  "category": "雑談",
+  "author": "cupmen",
+  "text": "3分待つ間に過去問1問解こうとしたら、5分たってた。麺がのびた",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "時間配分は本番でも重要です。良い練習になりましたね。"
+   },
+   {
+    "tone": "kansai",
+    "text": "麺もお前も伸びたらええねん。"
+   },
+   {
+    "tone": "hotblood",
+    "text": "その2分の超過が、試験では命取りだ！！"
+   }
+  ]
+ },
+ {
+  "id": "c1022",
+  "category": "雑談",
+  "author": "cupmen",
+  "text": "カップ麺に一番合うトッピングってなに？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "gal",
+    "text": "チーズ一択🧀"
+   },
+   {
+    "tone": "kansai",
+    "text": "生卵や。"
+   },
+   {
+    "tone": "granny",
+    "text": "ねぎを入れると体にいいよ。"
+   }
+  ]
+ },
+ {
+  "id": "c1023",
+  "category": "雑談",
+  "author": "oshi",
+  "text": "推しの誕生日をパスワードにしてたけど、推しが有名すぎてバレた",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "推測されやすい情報はパスワードに使わないようにしましょう。"
+   },
+   {
+    "tone": "cynic",
+    "text": "公式プロフィールに載ってる日付は、秘密じゃないんだよ。"
+   },
+   {
+    "tone": "gal",
+    "text": "推し愛が深すぎる〜🪩 でも変えよ？"
+   }
+  ]
+ },
+ {
+  "id": "c1024",
+  "category": "雑談",
+  "author": "oshi",
+  "text": "推しのライブのチケット当たった！！！！！！これで試験も受かる！！！！",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "hotblood",
+    "text": "その運を試験にもつなげろ！！"
+   },
+   {
+    "tone": "kansai",
+    "text": "運は使いすぎたらアカンで。勉強もしとき。"
+   },
+   {
+    "tone": "cynic",
+    "text": "運気の前借りじゃないといいね。"
+   }
+  ]
+ },
+ {
+  "id": "c1025",
+  "category": "雑談",
+  "author": "oshi",
+  "text": "推しのグッズ買うのにお金使いすぎるの、リスク対応でいうとどれ？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "対策せずに受け入れているので「リスク保有」と言えそうです。"
+   },
+   {
+    "tone": "gal",
+    "text": "保有一択じゃん？後悔してない💸"
+   },
+   {
+    "tone": "cynic",
+    "text": "財布のリスクが顕在化してるね。"
+   }
+  ]
+ },
+ {
+  "id": "c1026",
+  "category": "雑談",
+  "author": "kintore",
+  "text": "筋肉は裏切らない。パスワードは使い回すと裏切る",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "後半は正しいです。前半は試験に出ません。"
+   },
+   {
+    "tone": "hotblood",
+    "text": "その通りだ！！両方鍛えろ！！"
+   },
+   {
+    "tone": "gal",
+    "text": "名言風なのに中身ふつうに正しいの草"
+   }
+  ]
+ },
+ {
+  "id": "c1027",
+  "category": "雑談",
+  "author": "kintore",
+  "text": "多要素認証って、腕・脚・胸の3つを鍛えることだと思ってた",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "違います。知識・所持・生体の3要素です。"
+   },
+   {
+    "tone": "kansai",
+    "text": "筋トレの話ちゃうねん。"
+   },
+   {
+    "tone": "cynic",
+    "text": "生体要素だけ異常に強そうだね。"
+   }
+  ]
+ },
+ {
+  "id": "c1028",
+  "category": "雑談",
+  "author": "kintore",
+  "text": "スクワットしながら暗記すると覚えられる？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "hotblood",
+    "text": "覚えられる！！たぶん！！"
+   },
+   {
+    "tone": "robot",
+    "text": "科学的根拠：不明。脚は鍛えられる。"
+   },
+   {
+    "tone": "granny",
+    "text": "転ばないように気をつけるんだよ。"
+   }
+  ]
+ },
+ {
+  "id": "c1029",
+  "category": "雑談",
+  "author": "tenki",
+  "text": "今日、雨",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "granny",
+    "text": "傘を忘れないようにね。"
+   },
+   {
+    "tone": "cynic",
+    "text": "情報量が少なすぎて、逆に機密性が高い。"
+   },
+   {
+    "tone": "gal",
+    "text": "報告ありがと☔"
+   }
+  ]
+ },
+ {
+  "id": "c1030",
+  "category": "雑談",
+  "author": "tenki",
+  "text": "明日も雨らしい。サーバルームは浸水しない階に置こうな",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "天気の話から自然に水害対策に入りましたね。正しいです。"
+   },
+   {
+    "tone": "kansai",
+    "text": "急にまともなこと言うやん。"
+   },
+   {
+    "tone": "cynic",
+    "text": "天気の話しかしない人が、唯一役に立つ瞬間。"
+   }
+  ]
+ },
+ {
+  "id": "c1031",
+  "category": "雑談",
+  "author": "tenki",
+  "text": "晴れの日に勉強する人と雨の日に勉強する人、どっちが受かる？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "robot",
+    "text": "回答：天気と合否に相関は確認されていません。"
+   },
+   {
+    "tone": "hotblood",
+    "text": "毎日やる人が受かる！！"
+   },
+   {
+    "tone": "cynic",
+    "text": "天気を言い訳にしない人だね。"
+   }
+  ]
+ },
+ {
+  "id": "c1032",
+  "category": "雑談",
+  "author": "goji",
+  "text": "情報セキュリテイマネジメント試験、申し込んだ",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "「セキュリティ」です。申込書は正しく書けていますか。"
+   },
+   {
+    "tone": "gal",
+    "text": "イが大きい〜😂"
+   },
+   {
+    "tone": "cynic",
+    "text": "試験名から間違えてて草。"
+   }
+  ]
+ },
+ {
+  "id": "c1033",
+  "category": "雑談",
+  "author": "goji",
+  "text": "今日はファイヤーウォールについて勉強した。火の壁で守るの強そう",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "表記はファイアウォールが一般的です。火は使いません。"
+   },
+   {
+    "tone": "chuuni",
+    "text": "炎の結界…悪くない響きだ…！"
+   },
+   {
+    "tone": "kansai",
+    "text": "燃やしたらアカンで。"
+   }
+  ]
+ },
+ {
+  "id": "c1034",
+  "category": "雑談",
+  "author": "goji",
+  "text": "「否認防止」って「非認防止」でしたっけ？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "「否認防止」です。否定の否です。"
+   },
+   {
+    "tone": "robot",
+    "text": "正：否認防止（non-repudiation）。"
+   },
+   {
+    "tone": "cynic",
+    "text": "誤字王の名に恥じない質問だね。"
+   }
+  ]
+ },
+ {
+  "id": "c1035",
+  "category": "雑談",
+  "author": "ojisan",
+  "text": "若い頃はフロッピーディスクでデータを持ち歩いておった",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "granny",
+    "text": "懐かしいねぇ。"
+   },
+   {
+    "tone": "cynic",
+    "text": "暗号化もなしにね。"
+   },
+   {
+    "tone": "gal",
+    "text": "フロッピーって何？保存アイコンのやつ？💾"
+   }
+  ]
+ },
+ {
+  "id": "c1036",
+  "category": "雑談",
+  "author": "ojisan",
+  "text": "パスワードを紙に書いて財布に入れておる。これが一番安全じゃ",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "財布ごと紛失した場合に危険です。パスワードマネージャを検討しましょう。"
+   },
+   {
+    "tone": "cynic",
+    "text": "財布を落とした瞬間に全部終わるね。"
+   },
+   {
+    "tone": "kansai",
+    "text": "おじさん、それ金庫ちゃうで。"
+   }
+  ]
+ },
+ {
+  "id": "c1037",
+  "category": "雑談",
+  "author": "ojisan",
+  "text": "クラウドって雲の上にサーバがあるんか？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "物理的にはデータセンターにあります。雲の上ではありません。"
+   },
+   {
+    "tone": "gal",
+    "text": "おじさんかわいい☁️"
+   },
+   {
+    "tone": "robot",
+    "text": "回答：地上にあります。"
+   }
+  ]
+ },
+ {
+  "id": "c1038",
+  "category": "雑談",
+  "author": "kusonemui",
+  "text": "情報セキュリティマネジメント試験の勉強してたら3分で寝てた。脅威は睡魔",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "睡魔は人的脅威に分類…されません。休憩を挟みましょう。"
+   },
+   {
+    "tone": "hotblood",
+    "text": "睡魔に負けるな！！立って勉強しろ！！"
+   },
+   {
+    "tone": "gal",
+    "text": "3分はさすがに早い〜😂"
+   }
+  ]
+ },
+ {
+  "id": "c1039",
+  "category": "雑談",
+  "author": "sushi",
+  "text": "寿司のシャリとネタ、どっちが主キーなんやろ",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "寿司は正規化されていません。"
+   },
+   {
+    "tone": "kansai",
+    "text": "一貫で一意やから、寿司そのものが主キーや。"
+   },
+   {
+    "tone": "cynic",
+    "text": "試験に出ないことだけは確かだね。"
+   }
+  ]
+ },
+ {
+  "id": "c1040",
+  "category": "雑談",
+  "author": "teiji",
+  "text": "帰ろうとしたら「ちょっといい？」って言われた。これはインシデントです",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "cynic",
+    "text": "業務継続が脅かされてるね。"
+   },
+   {
+    "tone": "gal",
+    "text": "エスカレーション案件〜😇"
+   },
+   {
+    "tone": "kansai",
+    "text": "「ちょっと」がちょっとだった試しはないんや。"
+   }
+  ]
+ },
+ {
+  "id": "c1041",
+  "category": "雑談",
+  "author": "futon",
+  "text": "冬の朝、布団はDMZ。出たら外部ネットワーク",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "例えとしては面白いですが、DMZは公開サーバを置く領域です。"
+   },
+   {
+    "tone": "chuuni",
+    "text": "布団という名の緩衝地帯…！"
+   },
+   {
+    "tone": "gal",
+    "text": "わかりすぎる〜🛏️"
+   }
+  ]
+ },
+ {
+  "id": "c1042",
+  "category": "雑談",
+  "author": "genkai",
+  "text": "会社のPCが遅すぎてクリプトジャッキングを疑ったけど、ただの古いPCだった",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "疑う姿勢は良いことです。念のためタスクマネージャも確認しましょう。"
+   },
+   {
+    "tone": "cynic",
+    "text": "一番怖いのは、会社がPCを買い替えないことだね。"
+   },
+   {
+    "tone": "kansai",
+    "text": "疑うのは大事や。ハズレでもな。"
+   }
+  ]
+ },
+ {
+  "id": "c1043",
+  "category": "雑談",
+  "author": "neko",
+  "text": "うちの猫、USBメモリをかじってた。物理的破壊による確実なデータ消去",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "廃棄方法としては有効ですが、猫の歯の健康に配慮してください。"
+   },
+   {
+    "tone": "gal",
+    "text": "猫ちゃん有能すぎる🐈"
+   },
+   {
+    "tone": "cynic",
+    "text": "消去証明書は発行されないけどね。"
+   }
+  ]
+ },
+ {
+  "id": "c1044",
+  "category": "雑談",
+  "author": "cupmen",
+  "text": "カップ麺の待ち時間3分 ＝ ワンタイムパスワードの有効期限くらい",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "robot",
+    "text": "補足：TOTPの有効期間は一般に30秒です。"
+   },
+   {
+    "tone": "cynic",
+    "text": "麺がのびる頃には、もう3回は変わってるね。"
+   },
+   {
+    "tone": "kansai",
+    "text": "例えが雑やけど、言いたいことはわかるで。"
+   }
+  ]
+ },
+ {
+  "id": "c1045",
+  "category": "雑談",
+  "author": "oshi",
+  "text": "推しの名前でググったら偽サイトが一番上に出てきた。SEOポイズニングかもしれん、公式から行く",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "正しい判断です。公式サイトやブックマークからアクセスしましょう。"
+   },
+   {
+    "tone": "gal",
+    "text": "推しのためならセキュリティ意識も爆上がり🪩"
+   },
+   {
+    "tone": "hotblood",
+    "text": "推しを守るためにも、自分を守れ！！"
+   }
+  ]
+ },
+ {
+  "id": "c1046",
+  "category": "雑談",
+  "author": "kintore",
+  "text": "プロテインのパスワード（フタ）が固すぎて開かない。耐タンパ性が高い",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "耐タンパ性は不正な解析への耐性のことです。フタは関係ありません。"
+   },
+   {
+    "tone": "cynic",
+    "text": "正規の利用者も開けられないのは、可用性の問題だね。"
+   },
+   {
+    "tone": "kansai",
+    "text": "筋トレ教祖が開けられへんのは相当やな。"
+   }
+  ]
+ },
+ {
+  "id": "c1047",
+  "category": "雑談",
+  "author": "tenki",
+  "text": "台風が来るので、今日はBCPの話をします。…と思ったけど眠いのでやめます",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "やめるんかい。"
+   },
+   {
+    "tone": "granny",
+    "text": "備えはしておくんだよ。"
+   },
+   {
+    "tone": "cynic",
+    "text": "天気の話しかしない人が、天気の話すら途中でやめた。"
+   }
+  ]
+ },
+ {
+  "id": "c1048",
+  "category": "雑談",
+  "author": "goji",
+  "text": "公開鍵で暗号化して、公開鍵で復号する。完璧",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "復号は受信者の秘密鍵で行います。惜しいです。"
+   },
+   {
+    "tone": "cynic",
+    "text": "それができたら誰でも読めるね。"
+   },
+   {
+    "tone": "robot",
+    "text": "正：受信者の公開鍵で暗号化 → 受信者の秘密鍵で復号。"
+   }
+  ]
+ },
+ {
+  "id": "c1049",
+  "category": "雑談",
+  "author": "ojisan",
+  "text": "わしの若い頃は、パスワードは「password」が一番多かった。今もか？",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "残念ながら、今も上位に入っています。"
+   },
+   {
+    "tone": "cynic",
+    "text": "時代は変わっても、人は変わらない。"
+   },
+   {
+    "tone": "gal",
+    "text": "おじさんそれ今も現役なのやばい😂"
+   }
+  ]
+ },
+ {
+  "id": "c1050",
+  "category": "雑談",
+  "author": "kusonemui",
+  "text": "試験中に寝たら何点になる？",
+  "isQuestion": true,
+  "replies": [
+   {
+    "tone": "teacher",
+    "text": "解答していない問題は0点です。前日はしっかり寝ましょう。"
+   },
+   {
+    "tone": "cynic",
+    "text": "寝ても点数は伸びない。身長は伸びるかもね。"
+   },
+   {
+    "tone": "hotblood",
+    "text": "寝るな！！最後の1問まで戦え！！"
+   }
+  ]
+ },
+ {
+  "id": "c1051",
+  "category": "雑談",
+  "author": "sushi",
+  "text": "回転寿司のレーン、全部の皿が回ってきて可用性高い。でも欲しいネタは来ない",
+  "isQuestion": false,
+  "replies": [
+   {
+    "tone": "kansai",
+    "text": "可用性は高いけど、要件を満たしてへんのや。"
+   },
+   {
+    "tone": "cynic",
+    "text": "SLAに「食べたいネタが来る」を入れるべきだね。"
+   },
+   {
+    "tone": "gal",
+    "text": "タッチパネルで頼も🍣"
+   }
+  ]
  }
 ]

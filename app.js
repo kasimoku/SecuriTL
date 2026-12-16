@@ -39,6 +39,22 @@ const AUTHORS = [
   { name: 'ゼロトラスト太郎',   handle: 'zerotrust_taro', icon: '🛡️' },
 ];
 
+// 試験と関係ない雑談ポスト用のアカウント。カードの "author" にキーを書くとこちらが使われる
+const EXTRA_AUTHORS = {
+  kusonemui: { name: 'kuso-nemui3世',          handle: 'kuso_nemui_3rd',   icon: '😪' },
+  sushi:     { name: '寿司食うンゴwww（勝鬨）', handle: 'sushi_kachidoki',  icon: '🍣' },
+  teiji:     { name: '定時で帰りたい侍',       handle: 'teiji_samurai',    icon: '🏯' },
+  futon:     { name: '布団から出られない',     handle: 'futon_deraren',    icon: '🛏️' },
+  genkai:    { name: '限界社畜',               handle: 'genkai_shachiku',  icon: '🫠' },
+  neko:      { name: '猫のしもべ',             handle: 'neko_no_shimobe',  icon: '🐈' },
+  cupmen:    { name: '深夜のカップ麺',         handle: 'shinya_cupmen',    icon: '🍜' },
+  oshi:      { name: '推し活しかしてない',     handle: 'oshikatsu_only',   icon: '🪩' },
+  kintore:   { name: '筋トレ教祖',             handle: 'kintore_kyouso',   icon: '💪' },
+  tenki:     { name: '天気の話しかしない人',   handle: 'tenki_no_hanashi', icon: '☔' },
+  goji:      { name: '誤字王',                 handle: 'goji_king',        icon: '👑' },
+  ojisan:    { name: '謎のおじさん',           handle: 'nazo_no_ojisan',   icon: '🥸' },
+};
+
 /* ---------- 保存 ---------- */
 function loadState() {
   try {
@@ -95,7 +111,7 @@ function fmtAgo(ts) {
   return `${d.getMonth() + 1}月${d.getDate()}日`;
 }
 function authorOf(card) {
-  return AUTHORS[hash(card.id) % AUTHORS.length];
+  return EXTRA_AUTHORS[card.author] || AUTHORS[hash(card.id) % AUTHORS.length];
 }
 const memosOf = (id) => state.memos[id] || [];
 const replyCount = (card) => (card.replies?.length || 0) + memosOf(card.id).length;
