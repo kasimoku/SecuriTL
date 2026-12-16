@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="セキュTL">
+  <title>セキュTL</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ホーム -->
+    <section id="view-home" class="view active" aria-label="タイムライン">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="logo">🔐</span>
+          <span>ホーム</span>
+        </div>
+        <div class="topbar-sub" id="home-sub">情報セキュリティマネジメント 科目A</div>
+      </header>
+      <main id="timeline" class="timeline"></main>
+      <div id="sentinel" class="sentinel"><div class="spinner"></div></div>
+    </section>
+
+    <!-- リスト -->
+    <section id="view-list" class="view" aria-label="リスト">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="logo">📂</span>
+          <span>リスト</span>
+        </div>
+        <div class="topbar-sub" id="list-sub">0件</div>
+      </header>
+      <main id="listline" class="timeline"></main>
+    </section>
+
+    <!-- ボトムナビ -->
+    <nav class="bottomnav">
+      <button class="nav-btn active" data-view="home" aria-label="ホーム">
+        <svg viewBox="0 0 24 24"><path d="M12 3 2.5 10.2l1.2 1.6L5 10.8V21h5.5v-6h3v6H19V10.8l1.3 1 1.2-1.6L12 3Zm5 16h-1.5v-6h-7v6H7V9.3l5-3.8 5 3.8V19Z"/></svg>
+      </button>
+      <button class="nav-btn" data-view="list" aria-label="リスト">
+        <svg viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13ZM5.5 5a.5.5 0 0 0-.5.5v13c0 .28.22.5.5.5h13a.5.5 0 0 0 .5-.5v-13a.5.5 0 0 0-.5-.5h-13ZM7 8h10v2H7V8Zm0 4h10v2H7v-2Zm0 4h6v2H7v-2Z"/></svg>
+        <span class="nav-badge" id="list-badge" hidden>0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- リプ欄 -->
+  <div id="thread" class="thread" aria-hidden="true">
+    <header class="topbar thread-bar">
+      <button class="icon-btn" id="thread-back" aria-label="戻る">
+        <svg viewBox="0 0 24 24"><path d="M7.4 13H20v-2H7.4l5.3-5.3-1.4-1.4L3.6 12l7.7 7.7 1.4-1.4L7.4 13Z"/></svg>
+      </button>
+      <div class="topbar-title">ポスト</div>
+    </header>
+    <div class="thread-scroll" id="thread-scroll">
+      <div id="thread-main"></div>
+      <div id="thread-replies"></div>
+    </div>
+    <form class="composer" id="composer">
+      <div class="avatar avatar-sm me">🫵</div>
+      <textarea id="composer-input" rows="1" maxlength="280" placeholder="返信をポスト（メモ）"></textarea>
+      <button type="submit" class="post-btn" id="composer-submit" disabled>返信</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
