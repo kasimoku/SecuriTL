@@ -17,29 +17,37 @@
 </head>
 <body>
   <div id="app">
+    <!-- 共通ヘッダー（検索窓＋ハッシュタグ） -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-row">
+        <span class="logo" id="view-logo">🔐</span>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.25 3.75a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-8.5 6.5a8.5 8.5 0 1 1 15.23 5.19l4.92 4.92-1.41 1.42-4.93-4.93A8.5 8.5 0 0 1 1.75 10.25Z"/></svg>
+          <input type="search" id="search" placeholder="カードを検索" enterkeyhint="search" autocomplete="off" aria-label="カードを検索">
+          <button type="button" id="search-clear" class="search-clear" aria-label="検索をクリア" hidden>
+            <svg viewBox="0 0 24 24"><path d="M12 10.59 17.3 5.3l1.4 1.4L13.41 12l5.3 5.3-1.42 1.4L12 13.41l-5.3 5.3-1.4-1.42L10.59 12 5.3 6.7l1.4-1.4L12 10.59Z"/></svg>
+          </button>
+        </label>
+      </div>
+      <nav class="tagbar" id="tagbar" aria-label="ハッシュタグで絞り込み"></nav>
+      <div class="topbar-sub"><b id="view-title">ホーム</b> · <span id="view-count"></span></div>
+    </header>
+
     <!-- ホーム -->
     <section id="view-home" class="view active" aria-label="タイムライン">
-      <header class="topbar">
-        <div class="topbar-title">
-          <span class="logo">🔐</span>
-          <span>ホーム</span>
-        </div>
-        <div class="topbar-sub" id="home-sub">情報セキュリティマネジメント 科目A</div>
-      </header>
       <main id="timeline" class="timeline"></main>
+      <div id="home-empty"></div>
       <div id="sentinel" class="sentinel"><div class="spinner"></div></div>
     </section>
 
     <!-- リスト -->
     <section id="view-list" class="view" aria-label="リスト">
-      <header class="topbar">
-        <div class="topbar-title">
-          <span class="logo">📂</span>
-          <span>リスト</span>
-        </div>
-        <div class="topbar-sub" id="list-sub">0件</div>
-      </header>
       <main id="listline" class="timeline"></main>
+    </section>
+
+    <!-- ファボ -->
+    <section id="view-fav" class="view" aria-label="ファボ">
+      <main id="favline" class="timeline"></main>
     </section>
 
     <!-- ボトムナビ -->
@@ -50,6 +58,10 @@
       <button class="nav-btn" data-view="list" aria-label="リスト">
         <svg viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13ZM5.5 5a.5.5 0 0 0-.5.5v13c0 .28.22.5.5.5h13a.5.5 0 0 0 .5-.5v-13a.5.5 0 0 0-.5-.5h-13ZM7 8h10v2H7V8Zm0 4h10v2H7v-2Zm0 4h6v2H7v-2Z"/></svg>
         <span class="nav-badge" id="list-badge" hidden>0</span>
+      </button>
+      <button class="nav-btn" data-view="fav" aria-label="ファボ">
+        <svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.06 6.6.8-4.86 4.56 1.24 6.58L12 17.27 6.12 20.5l1.24-6.58L2.5 9.36l6.6-.8L12 2.5Zm0 4.62-1.57 3.28-3.6.44 2.65 2.48-.68 3.58L12 15.15l3.2 1.75-.68-3.58 2.65-2.48-3.6-.44L12 7.12Z"/></svg>
+        <span class="nav-badge fav" id="fav-badge" hidden>0</span>
       </button>
     </nav>
   </div>

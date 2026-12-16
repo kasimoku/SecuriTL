@@ -36,9 +36,9 @@ function loadState() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
     const s = raw ? JSON.parse(raw) : {};
-    return { views: s.views || {}, memos: s.memos || {}, listed: s.listed || {} };
+    return { views: s.views || {}, memos: s.memos || {}, listed: s.listed || {}, favs: s.favs || {} };
   } catch {
-    return { views: {}, memos: {}, listed: {} };
+    return { views: {}, memos: {}, listed: {}, favs: {} };
   }
 }
 let state = loadState();
@@ -54,6 +54,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 /* ---------- ユーティリティ ---------- */
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = (s) => String(s).normalize('NFKC').toLowerCase();
 function hash(str) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -85,11 +86,6 @@ function fmtAgo(ts) {
   const d = new Date(ts);
   return `${d.getMonth() + 1}月${d.getDate()}日`;
 }
-function fmtFull(ts) {
-  const d = new Date(ts);
-  const p = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${p(d.getHours())}:${p(d.getMinutes())}`;
-}
 function authorOf(card) {
   const [name, handle] = NAMES[hash(card.id) % NAMES.length];
   return { name, handle, icon: AVATARS[hash('icon:' + card.id) % AVATARS.length] };
@@ -97,14 +93,72 @@ function authorOf(card) {
 const memosOf = (id) => state.memos[id] || [];
 const replyCount = (card) => (card.replies?.length || 0) + memosOf(card.id).length;
 
+/* ---------- 絞り込み（ハッシュタグ・検索） ---------- */
+const filter = { tag: '', terms: [] };
+const searchIndex = new Map(); // id -> 正規化済みの検索対象文字列
+
+function indexCard(card) {
+  const memoText = memosOf(card.id).map((m) => m.text).join(' ');
+  const replyText = (card.replies || []).map((r) => r.text).join(' ');
+  searchIndex.set(card.id, norm(`${card.text} #${card.category} ${replyText} ${memoText}`));
+}
+function matches(card) {
+  if (filter.tag && card.category !== filter.tag) return false;
+  if (!filter.terms.length) return true;
+  const hay = searchIndex.get(card.id) || '';
+  return filter.terms.every((t) => hay.includes(t));
+}
+const isFiltering = () => !!(filter.tag || filter.terms.length);
+
+// 本文中の検索語をハイライト（エスケープした上で <mark> を挿入）
+function highlight(raw) {
+  if (!filter.terms.length) return esc(raw);
+  // 1文字ずつ正規化し、正規化後の位置 → 元の文字の位置 の対応表を作る
+  // （「…」→「...」のように NFKC で長さが変わる文字があってもズレない）
+  const chars = Array.from(String(raw));
+  let lower = '';
+  const origin = [];
+  chars.forEach((c, i) => {
+    const n = norm(c);
+    lower += n;
+    for (let k = 0; k < n.length; k++) origin.push(i);
+  });
+  const marks = new Array(chars.length).fill(false);
+  for (const t of filter.terms) {
+    let i = lower.indexOf(t);
+    while (i !== -1) {
+      for (let k = i; k < i + t.length; k++) marks[origin[k]] = true;
+      i = lower.indexOf(t, i + t.length);
+    }
+  }
+  let out = '';
+  let open = false;
+  chars.forEach((c, i) => {
+    if (marks[i] && !open) { out += '<mark>'; open = true; }
+    if (!marks[i] && open) { out += '</mark>'; open = false; }
+    out += esc(c);
+  });
+  return open ? out + '</mark>' : out;
+}
+
 /* ---------- アイコン ---------- */
 const ICON = {
   reply: '<svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.36c4.48 0 8.11 3.63 8.11 8.11 0 2.95-1.6 5.66-4.19 7.08l-8.03 4.4v-3.6h-.07c-4.49.1-8.18-3.51-8.18-7.99Zm8-6c-3.32 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.24l5.06-2.77c1.94-1.07 3.16-3.11 3.16-5.36A6.11 6.11 0 0 0 14.11 4H9.75Z"/></svg>',
   listin: '<svg viewBox="0 0 24 24"><path d="M12 2.59 17.7 8.3l-1.41 1.41L13 6.41V16h-2V6.41L7.7 9.71 6.3 8.3 12 2.59ZM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5A2.5 2.5 0 0 1 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2Z"/></svg>',
   unlist: '<svg viewBox="0 0 24 24"><path d="M12 16.41 6.3 10.7l1.4-1.41L11 12.59V3h2v9.59l3.3-3.3 1.4 1.41L12 16.41ZM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5A2.5 2.5 0 0 1 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2Z"/></svg>',
+  fav: '<svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.06 6.6.8-4.86 4.56 1.24 6.58L12 17.27 6.12 20.5l1.24-6.58L2.5 9.36l6.6-.8L12 2.5Zm0 4.62-1.57 3.28-3.6.44 2.65 2.48-.68 3.58L12 15.15l3.2 1.75-.68-3.58 2.65-2.48-3.6-.44L12 7.12Z"/></svg>',
+  favOn: '<svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.06 6.6.8-4.86 4.56 1.24 6.58L12 17.27 6.12 20.5l1.24-6.58L2.5 9.36l6.6-.8L12 2.5Z"/></svg>',
   views: '<svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2ZM18 21V8.5h2V21h-2ZM4 21l.004-10h2L6 21H4Zm9.248 0v-7h2v7h-2Z"/></svg>',
   verified: '<svg class="verified" viewBox="0 0 22 22"><path d="M20.4 11c0-1.4-.9-2.7-2.2-3.2.4-1.3.1-2.8-.9-3.8s-2.5-1.3-3.8-.9C13 1.8 11.7.9 10.3.9S7.7 1.8 7.2 3.1c-1.3-.4-2.8-.1-3.8.9S2.1 6.5 2.5 7.8C1.2 8.3.3 9.6.3 11s.9 2.7 2.2 3.2c-.4 1.3-.1 2.8.9 3.8s2.5 1.3 3.8.9c.5 1.3 1.8 2.2 3.2 2.2s2.7-.9 3.2-2.2c1.3.4 2.8.1 3.8-.9s1.3-2.5.9-3.8c1.3-.5 2.1-1.8 2.1-3.2Zm-11 4.6-3.8-3.8 1.4-1.4 2.4 2.4 5.6-6.1 1.5 1.3-7.1 7.6Z"/></svg>',
 };
+
+function favBtnHTML(id, withLabel) {
+  const on = !!state.favs[id];
+  return `<button class="act fav${on ? ' on' : ''}" data-act="fav" data-fav="${id}" aria-label="${on ? 'ファボを取り消す' : 'ファボ'}" aria-pressed="${on}">
+      <span class="ico">${on ? ICON.favOn : ICON.fav}</span><span class="num">${withLabel ? 'ファボ' : ''}</span>
+    </button>`;
+}
+const tagHTML = (cat) => `<span class="post-tag" data-tag="${esc(cat)}" role="link">#${esc(cat)}</span>`;
 
 /* ---------- 描画: カード ---------- */
 function postHTML(card, { listed = false } = {}) {
@@ -117,9 +171,9 @@ function postHTML(card, { listed = false } = {}) {
     <div class="post-body">
       <div class="post-head">
         <span class="post-name">${esc(a.name)}</span>
-        <span class="post-meta">@${esc(a.handle)} · <span class="post-tag">#${esc(card.category)}</span></span>
+        <span class="post-meta">@${esc(a.handle)} · ${tagHTML(card.category)}</span>
       </div>
-      <p class="post-text">${esc(card.text)}</p>
+      <p class="post-text">${highlight(card.text)}</p>
       ${card.isQuestion ? '<span class="q-chip">💬 リプ欄に回答あり</span>' : ''}
       <div class="actions">
         <button class="act reply${mine ? ' has-memo' : ''}" data-act="reply" aria-label="リプライ">
@@ -128,6 +182,7 @@ function postHTML(card, { listed = false } = {}) {
         <button class="act listin${listed ? ' on' : ''}" data-act="${listed ? 'unlist' : 'listin'}" aria-label="${listed ? 'リストから外す' : 'リスイン'}">
           <span class="ico">${listed ? ICON.unlist : ICON.listin}</span><span class="num">${listed ? '外す' : ''}</span>
         </button>
+        ${favBtnHTML(card.id)}
         <span class="act views" aria-label="表示回数">
           <span class="ico">${ICON.views}</span><span class="num" data-vc="${card.id}">${fmtCount(views)}</span>
         </span>
@@ -156,6 +211,21 @@ function refreshCounts(id) {
   });
 }
 
+function refreshFav(id, pop) {
+  const on = !!state.favs[id];
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach((b) => {
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'ファボを取り消す' : 'ファボ');
+    b.querySelector('.ico').innerHTML = on ? ICON.favOn : ICON.fav;
+    if (pop && on) {
+      b.classList.remove('pop');
+      void b.offsetWidth; // アニメーションを再生し直す
+      b.classList.add('pop');
+    }
+  });
+}
+
 /* ---------- view カウント ---------- */
 const viewObserver = new IntersectionObserver((entries) => {
   for (const e of entries) {
@@ -178,15 +248,16 @@ let queue = [];
 let round = 0;
 const timeline = $('#timeline');
 const sentinel = $('#sentinel');
+const homeEmpty = $('#home-empty');
 
-function activeCards() { return cards.filter((c) => !state.listed[c.id]); }
+const timelineCards = () => cards.filter((c) => !state.listed[c.id] && matches(c));
 
 function refillQueue() {
-  const pool = activeCards();
+  const pool = timelineCards();
   if (!pool.length) return false;
   // 直前に表示したカードが連続しないようにする
-  const lastId = timeline.lastElementChild?.dataset?.id;
-  let next = shuffle(pool);
+  const lastId = timeline.querySelector('.post:last-of-type')?.dataset?.id;
+  const next = shuffle(pool);
   if (next.length > 1 && next[0].id === lastId) next.push(next.shift());
   queue = next;
   round++;
@@ -204,7 +275,7 @@ function appendBatch() {
   while (added < BATCH) {
     if (!queue.length && !refillQueue()) break;
     const card = queue.shift();
-    if (state.listed[card.id]) continue;
+    if (state.listed[card.id] || !matches(card)) continue;
     const el = makePost(card);
     timeline.appendChild(el);
     viewObserver.observe(el);
@@ -213,46 +284,72 @@ function appendBatch() {
   updateHomeEmpty();
 }
 
+// 絞り込み条件が変わったらタイムラインを作り直す
+function resetTimeline() {
+  timeline.querySelectorAll('.post').forEach((p) => viewObserver.unobserve(p));
+  timeline.innerHTML = '';
+  queue = [];
+  round = 0;
+  appendBatch();
+}
+
 function updateHomeEmpty() {
-  const empty = !activeCards().length;
-  sentinel.style.display = empty ? 'none' : '';
-  let box = $('#home-empty');
-  if (empty && !box) {
-    box = document.createElement('div');
-    box.id = 'home-empty';
-    box.className = 'empty';
-    box.innerHTML = '<h2>全部リスインしました 🎉</h2><p>リストからカードを外すと、またタイムラインに流れてきます。</p>';
-    timeline.after(box);
-  } else if (!empty && box) {
-    box.remove();
+  const n = timelineCards().length;
+  sentinel.style.display = n ? '' : 'none';
+  if (n) {
+    homeEmpty.innerHTML = '';
+  } else if (isFiltering()) {
+    homeEmpty.innerHTML = `<div class="empty"><h2>見つかりませんでした 🔍</h2><p>${esc(filterLabel())} に一致するカードはタイムラインにありません。</p></div>`;
+  } else {
+    homeEmpty.innerHTML = '<div class="empty"><h2>全部リスインしました 🎉</h2><p>リストからカードを外すと、またタイムラインに流れてきます。</p></div>';
   }
-  $('#home-sub').textContent = `情報セキュリティマネジメント 科目A · ${activeCards().length}枚`;
+  if (currentView === 'home') updateHeader();
 }
 
 const moreObserver = new IntersectionObserver((entries) => {
-  if (entries.some((e) => e.isIntersecting)) appendBatch();
+  if (currentView === 'home' && entries.some((e) => e.isIntersecting)) appendBatch();
 }, { rootMargin: '800px 0px' });
 
-/* ---------- リスト ---------- */
+/* ---------- フォルダ（リスト・ファボ） ---------- */
 const listline = $('#listline');
+const favline = $('#favline');
+const FOLDERS = {
+  list: {
+    el: listline, store: () => state.listed, opts: { listed: true },
+    empty: '<h2>リストはまだ空です</h2><p>カードの <b>リスイン</b>（↑のアイコン）を押すと、タイムラインから外れてここに移動します。</p>',
+  },
+  fav: {
+    el: favline, store: () => state.favs, opts: {},
+    empty: '<h2>ファボはまだありません</h2><p>カードの ☆ を押すとここに集まります。タイムラインからは消えません。</p>',
+  },
+};
 
-function renderList() {
-  const ids = Object.keys(state.listed).sort((a, b) => state.listed[b] - state.listed[a]);
-  listline.innerHTML = '';
-  const valid = ids.filter((id) => cardMap.has(id));
-  if (!valid.length) {
-    listline.innerHTML = '<div class="empty"><h2>リストはまだ空です</h2><p>タイムラインのカードで <b>リスイン</b>（↑のアイコン）を押すと、ここに移動します。</p></div>';
-  }
-  for (const id of valid) listline.appendChild(makePost(cardMap.get(id), { listed: true }));
-  updateListBadge();
+function folderIds(kind) {
+  const store = FOLDERS[kind].store();
+  return Object.keys(store).filter((id) => cardMap.has(id)).sort((a, b) => store[b] - store[a]);
 }
 
-function updateListBadge() {
-  const n = Object.keys(state.listed).filter((id) => cardMap.has(id)).length;
-  const badge = $('#list-badge');
-  badge.hidden = n === 0;
-  badge.textContent = n > 99 ? '99+' : String(n);
-  $('#list-sub').textContent = `${n}件`;
+function renderFolder(kind) {
+  const f = FOLDERS[kind];
+  const all = folderIds(kind);
+  const shown = all.filter((id) => matches(cardMap.get(id)));
+  f.el.innerHTML = '';
+  if (!all.length) {
+    f.el.innerHTML = `<div class="empty">${f.empty}</div>`;
+  } else if (!shown.length) {
+    f.el.innerHTML = `<div class="empty"><h2>見つかりませんでした 🔍</h2><p>${esc(filterLabel())} に一致するカードはありません。</p></div>`;
+  }
+  for (const id of shown) {
+    const card = cardMap.get(id);
+    f.el.appendChild(makePost(card, { ...f.opts, listed: !!state.listed[id] }));
+  }
+  updateHeader();
+}
+
+function updateBadges() {
+  const set = (el, n) => { el.hidden = n === 0; el.textContent = n > 99 ? '99+' : String(n); };
+  set($('#list-badge'), folderIds('list').length);
+  set($('#fav-badge'), folderIds('fav').length);
 }
 
 function animateOut(el, done) {
@@ -264,6 +361,7 @@ function animateOut(el, done) {
   }, 200);
 }
 
+/* ---------- リスイン ---------- */
 function listIn(id, el) {
   state.listed[id] = Date.now();
   save(true);
@@ -274,7 +372,8 @@ function listIn(id, el) {
     if (p === el) animateOut(p); else p.remove();
   });
   queue = queue.filter((c) => c.id !== id);
-  updateListBadge();
+  syncFolderButtons(id);
+  updateBadges();
   updateHomeEmpty();
   toast('リストに追加しました', '元に戻す', () => undoListIn(id, anchor));
 }
@@ -283,14 +382,15 @@ function undoListIn(id, anchor) {
   delete state.listed[id];
   save(true);
   const card = cardMap.get(id);
-  if (card) {
+  if (card && matches(card)) {
     const p = makePost(card);
     p.dataset.viewed = '1'; // 直前に見ていたカードなので再カウントしない
     if (anchor && anchor.isConnected) timeline.insertBefore(p, anchor);
     else timeline.appendChild(p);
   }
-  if (currentView === 'list') renderList();
-  updateListBadge();
+  if (currentView === 'list') renderFolder('list');
+  syncFolderButtons(id);
+  updateBadges();
   updateHomeEmpty();
   if (threadCard?.id === id) renderThread();
 }
@@ -298,20 +398,147 @@ function undoListIn(id, anchor) {
 function unlist(id, el) {
   delete state.listed[id];
   save(true);
-  if (el) animateOut(el, () => { if (!listline.querySelector('.post')) renderList(); });
-  else if (currentView === 'list') renderList();
+  if (el) animateOut(el, () => { if (!listline.querySelector('.post')) renderFolder('list'); });
+  else if (currentView === 'list') renderFolder('list');
   // タイムラインに戻ったカードは、残りのキューのどこかに差し込む
   const card = cardMap.get(id);
   if (card) queue.splice(Math.floor(Math.random() * (queue.length + 1)), 0, card);
-  updateListBadge();
+  syncFolderButtons(id);
+  updateBadges();
   updateHomeEmpty();
   if (!timeline.querySelector('.post')) appendBatch();
   toast('タイムラインに戻しました');
 }
 
-/* ---------- 画面切り替え ---------- */
+// ファボ一覧に表示中のカードのリスインボタンを最新状態にする
+function syncFolderButtons(id) {
+  const card = cardMap.get(id);
+  if (!card) return;
+  favline.querySelectorAll(`.post[data-id="${id}"]`).forEach((p) => {
+    p.innerHTML = postHTML(card, { listed: !!state.listed[id] });
+  });
+}
+
+/* ---------- ファボ ---------- */
+function toggleFav(id, el) {
+  if (state.favs[id]) {
+    delete state.favs[id];
+    // ファボ一覧で取り消したら一覧から消す（タイムラインには影響しない）
+    if (el && el.parentNode === favline) {
+      animateOut(el, () => { if (!favline.querySelector('.post')) renderFolder('fav'); });
+    }
+  } else {
+    state.favs[id] = Date.now();
+  }
+  save(true);
+  refreshFav(id, true);
+  updateBadges();
+  if (currentView === 'fav') updateHeader();
+}
+
+/* ---------- ヘッダー（検索・ハッシュタグ） ---------- */
 let currentView = 'home';
-const scrollPos = { home: 0, list: 0 };
+const VIEW_META = {
+  home: { title: 'ホーム', logo: '🔐' },
+  list: { title: 'リスト', logo: '📂' },
+  fav:  { title: 'ファボ', logo: '⭐' },
+};
+const searchInput = $('#search');
+const searchClear = $('#search-clear');
+const tagbar = $('#tagbar');
+
+function filterLabel() {
+  const parts = [];
+  if (filter.tag) parts.push(`#${filter.tag}`);
+  if (filter.terms.length) parts.push(`「${searchInput.value.trim()}」`);
+  return parts.join(' ');
+}
+
+function updateHeader() {
+  const meta = VIEW_META[currentView];
+  $('#view-title').textContent = meta.title;
+  $('#view-logo').textContent = meta.logo;
+  let text;
+  if (currentView === 'home') {
+    const n = timelineCards().length;
+    text = isFiltering() ? `${filterLabel()} · ${n}枚` : `情報セキュリティマネジメント 科目A · ${n}枚`;
+  } else {
+    const all = folderIds(currentView);
+    const n = all.filter((id) => matches(cardMap.get(id))).length;
+    text = isFiltering() ? `${filterLabel()} · ${n} / ${all.length}件` : `${all.length}件`;
+  }
+  $('#view-count').textContent = text;
+}
+
+function renderTagbar() {
+  const counts = new Map();
+  for (const c of cards) counts.set(c.category, (counts.get(c.category) || 0) + 1);
+  const chips = [`<button class="tag-chip${filter.tag ? '' : ' active'}" data-chip="">すべて</button>`];
+  for (const [cat, n] of counts) {
+    chips.push(`<button class="tag-chip${filter.tag === cat ? ' active' : ''}" data-chip="${esc(cat)}">#${esc(cat)}<span class="n">${n}</span></button>`);
+  }
+  tagbar.innerHTML = chips.join('');
+}
+
+function applyFilter() {
+  renderTagbar();
+  if (currentView === 'home') resetTimeline();
+  else renderFolder(currentView);
+  // 他の画面は切り替え時に作り直す
+  stale = new Set(['home', 'list', 'fav'].filter((v) => v !== currentView));
+  window.scrollTo(0, 0);
+  showTopbar();
+  updateHeader();
+  // 選択中のタグが見えるようにスクロール
+  tagbar.querySelector('.tag-chip.active')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+let stale = new Set();
+
+function setTag(tag) {
+  filter.tag = filter.tag === tag ? '' : tag; // 同じタグをもう一度押したら解除
+  applyFilter();
+}
+
+tagbar.addEventListener('click', (e) => {
+  const chip = e.target.closest('[data-chip]');
+  if (chip) setTag(chip.dataset.chip);
+});
+
+let searchTimer = 0;
+searchInput.addEventListener('input', () => {
+  searchClear.hidden = !searchInput.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const terms = norm(searchInput.value).split(/\s+/).filter(Boolean);
+    if (terms.join(' ') === filter.terms.join(' ')) return;
+    filter.terms = terms;
+    applyFilter();
+  }, 250);
+});
+searchInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') searchInput.blur(); // スマホのキーボードを閉じる
+});
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  searchClear.hidden = true;
+  if (filter.terms.length) { filter.terms = []; applyFilter(); }
+  searchInput.focus();
+});
+
+// 下スクロールでヘッダーを隠し、上スクロールで出す
+const topbar = $('#topbar');
+let lastY = 0;
+function showTopbar() { topbar.classList.remove('hidden'); }
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (document.activeElement === searchInput || y < 120) showTopbar();
+  else if (y > lastY + 6) topbar.classList.add('hidden');
+  else if (y < lastY - 6) showTopbar();
+  lastY = y;
+}, { passive: true });
+
+/* ---------- 画面切り替え ---------- */
+const scrollPos = { home: 0, list: 0, fav: 0 };
 function switchView(name) {
   if (name === currentView) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -321,7 +548,14 @@ function switchView(name) {
   currentView = name;
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${name}`));
   document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
-  if (name === 'list') renderList();
+  if (name === 'home') {
+    if (stale.has('home')) { stale.delete('home'); resetTimeline(); scrollPos.home = 0; }
+  } else {
+    renderFolder(name);
+    if (stale.has(name)) { stale.delete(name); scrollPos[name] = 0; }
+  }
+  updateHeader();
+  showTopbar();
   window.scrollTo(0, scrollPos[name] || 0);
 }
 document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
@@ -373,13 +607,14 @@ function renderThread() {
           <span class="post-meta">@${esc(a.handle)}</span>
         </div>
       </div>
-      <p class="post-text">${esc(card.text)} <span class="post-tag">#${esc(card.category)}</span></p>
+      <p class="post-text">${highlight(card.text)} ${tagHTML(card.category)}</p>
       <div class="stamp">${card.isQuestion ? '❓ 疑問形' : '❗ 断定形'} · <b data-vc="${card.id}">${fmtCount(views) || 0}</b> 件の表示</div>
       <div class="actions">
         <span class="act reply"><span class="ico">${ICON.reply}</span><span class="num" data-rc="${card.id}">${fmtCount(replyCount(card))}</span></span>
         <button class="act listin${listed ? ' on' : ''}" data-act="${listed ? 'unlist' : 'listin'}" aria-label="${listed ? 'リストから外す' : 'リスイン'}">
-          <span class="ico">${listed ? ICON.unlist : ICON.listin}</span><span class="num">${listed ? 'リストから外す' : 'リスイン'}</span>
+          <span class="ico">${listed ? ICON.unlist : ICON.listin}</span><span class="num">${listed ? '外す' : 'リスイン'}</span>
         </button>
+        ${favBtnHTML(card.id, true)}
       </div>
     </div>`;
 
@@ -396,7 +631,7 @@ function renderThread() {
             <span class="post-meta">@${esc(t.handle)}</span>
           </div>
           ${replyTo}
-          <p class="post-text">${esc(r.text)}</p>
+          <p class="post-text">${highlight(r.text)}</p>
         </div>
       </article>`);
   }
@@ -411,7 +646,7 @@ function renderThread() {
             <button class="memo-del" data-del="${m.id}" aria-label="メモを削除">削除</button>
           </div>
           ${replyTo}
-          <p class="post-text">${esc(m.text)}</p>
+          <p class="post-text">${highlight(m.text)}</p>
         </div>
       </article>`);
   }
@@ -420,14 +655,20 @@ function renderThread() {
 }
 
 threadMain.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-act]');
-  if (!btn || !threadCard) return;
+  if (!threadCard) return;
   const id = threadCard.id;
-  if (btn.dataset.act === 'listin') {
-    listIn(id, null);
-  } else if (btn.dataset.act === 'unlist') {
-    unlist(id, null);
+  const tag = e.target.closest('[data-tag]');
+  if (tag) {
+    closeThread();
+    setTag(tag.dataset.tag);
+    return;
   }
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const act = btn.dataset.act;
+  if (act === 'fav') { toggleFav(id, null); if (currentView === 'fav') renderFolder('fav'); return; }
+  if (act === 'listin') listIn(id, null);
+  else if (act === 'unlist') unlist(id, null);
   renderThread();
 });
 
@@ -439,6 +680,7 @@ threadReplies.addEventListener('click', (e) => {
   state.memos[id] = memosOf(id).filter((m) => m.id !== del.dataset.del);
   if (!state.memos[id].length) delete state.memos[id];
   save(true);
+  indexCard(threadCard);
   renderThread();
   refreshCounts(id);
 });
@@ -458,6 +700,7 @@ composer.addEventListener('submit', (e) => {
   const memo = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, ts: Date.now() };
   state.memos[id] = [...memosOf(id), memo];
   save(true);
+  indexCard(threadCard); // メモの内容も検索対象にする
   input.value = '';
   autosize();
   renderThread();
@@ -469,18 +712,22 @@ composer.addEventListener('submit', (e) => {
 
 /* ---------- カード上のボタン ---------- */
 function onPostClick(e) {
-  const btn = e.target.closest('[data-act]');
   const post = e.target.closest('.post');
   if (!post) return;
   const id = post.dataset.id;
+  const tag = e.target.closest('[data-tag]');
+  if (tag) { setTag(tag.dataset.tag); return; }
+  const btn = e.target.closest('[data-act]');
   if (!btn) { openThread(id); return; } // カード本体タップでもリプ欄を開く
   const act = btn.dataset.act;
   if (act === 'reply') openThread(id);
   else if (act === 'listin') listIn(id, post);
   else if (act === 'unlist') unlist(id, post);
+  else if (act === 'fav') toggleFav(id, post);
 }
 timeline.addEventListener('click', onPostClick);
 listline.addEventListener('click', onPostClick);
+favline.addEventListener('click', onPostClick);
 
 /* ---------- トースト ---------- */
 let toastTimer = 0;
@@ -507,8 +754,11 @@ async function boot() {
     return;
   }
   cardMap = new Map(cards.map((c) => [c.id, c]));
-  updateListBadge();
+  cards.forEach(indexCard);
+  renderTagbar();
+  updateBadges();
   appendBatch();
+  updateHeader();
   moreObserver.observe(sentinel);
 }
 boot();

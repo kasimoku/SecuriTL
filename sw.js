@@ -1,6 +1,6 @@
 // セキュTL Service Worker
 // 方針: ネットワーク優先 → 失敗したらキャッシュ（オフラインでも使える & 更新もすぐ反映）
-const CACHE = 'secutl-v1';
+const CACHE = 'secutl-v2';
 const SHELL = [
   './',
   './index.html',
@@ -30,7 +30,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req)
+    // no-cache: ブラウザのHTTPキャッシュに古い版が残っていても、必ずサーバーに更新を確認する
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();
