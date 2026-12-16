@@ -1,6 +1,6 @@
 {
-  "name": "セキュTL — 情報セキュリティマネジメント暗記タイムライン",
-  "short_name": "セキュTL",
+  "name": "SecuriTL — 情報セキュリティマネジメント暗記タイムライン",
+  "short_name": "SecuriTL",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,6 +1,6 @@
-// セキュTL Service Worker
+// SecuriTL Service Worker
 // 方針: ネットワーク優先 → 失敗したらキャッシュ（オフラインでも使える & 更新もすぐ反映）
-const CACHE = 'secutl-v2';
+const CACHE = 'secutl-v3';
 const SHELL = [
   './',
   './index.html',
