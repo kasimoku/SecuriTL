@@ -60,9 +60,9 @@ function loadState() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
     const s = raw ? JSON.parse(raw) : {};
-    return { views: s.views || {}, memos: s.memos || {}, listed: s.listed || {}, favs: s.favs || {}, posts: s.posts || [] };
+    return { views: s.views || {}, memos: s.memos || {}, listed: s.listed || {}, favs: s.favs || {}, replyFavs: s.replyFavs || {}, posts: s.posts || [] };
   } catch {
-    return { views: {}, memos: {}, listed: {}, favs: {}, posts: [] };
+    return { views: {}, memos: {}, listed: {}, favs: {}, replyFavs: {}, posts: [] };
   }
 }
 let state = loadState();
@@ -125,6 +125,14 @@ function authorOf(card) {
 const memosOf = (id) => state.memos[id] || [];
 // ファボ数 = 出題頻度に応じた初期値（cards.json の likes）＋ 自分のファボ
 const likeCount = (card) => (card.likes || 0) + (state.favs[card.id] ? 1 : 0);
+// リプのファボ。キーは「カードID:r番号」（cards.json のリプ）か「カードID:mメモID」（自分メモ）
+const replyKey = (cardId, i) => `${cardId}:r${i}`;
+const memoKey = (cardId, memoId) => `${cardId}:m${memoId}`;
+// 既存リプの初期ファボ数は、親カードのファボ数の1〜5割くらいを ID から決め打ちで割り振る
+const replyBaseLikes = (card, key) => key.includes(':r')
+  ? Math.round((card.likes || 0) * (0.1 + (hash(key) % 41) / 100))
+  : 0;
+const replyLikeCount = (card, key) => replyBaseLikes(card, key) + (state.replyFavs[key] ? 1 : 0);
 const replyCount = (card) => (card.replies?.length || 0) + memosOf(card.id).length;
 
 /* ---------- 絞り込み（ハッシュタグ・検索） ---------- */
@@ -197,6 +205,55 @@ const mediaHTML = (card) => card.image
   ? `<div class="post-media"><img src="${esc(encodeURI(card.image))}" alt="" loading="lazy" decoding="async"></div>`
   : '';
 const tagHTML = (cat) => `<span class="post-tag" data-tag="${esc(cat)}" role="link">#${esc(cat)}</span>`;
+
+// リプのキーから、親カード・リプ本文・リプ主を引く（消えたメモなどは null）
+function resolveReply(key) {
+  const m = /^(.+):([rm])(.+)$/.exec(key);
+  if (!m) return null;
+  const card = cardMap.get(m[1]);
+  if (!card) return null;
+  if (m[2] === 'r') {
+    const r = card.replies?.[Number(m[3])];
+    if (!r) return null;
+    const t = TONES[r.tone] || { ...DEFAULT_TONE, name: r.tone || DEFAULT_TONE.name };
+    return { card, key, text: r.text, name: t.name, handle: t.handle, icon: t.icon, verified: r.tone === 'teacher' };
+  }
+  const memo = memosOf(card.id).find((x) => x.id === m[3]);
+  if (!memo) return null;
+  return { card, key, text: memo.text, name: '自分メモ', handle: 'me', icon: '🫵', memo };
+}
+const isReplyKey = (id) => !cardMap.has(id) && /:[rm]/.test(id);
+
+// リプ1件の HTML（リプ欄とファボ一覧で共用）
+function replyArticleHTML(r, { inFolder = false } = {}) {
+  const a = authorOf(r.card);
+  const meta = r.memo ? `@me · ${fmtAgo(r.memo.ts)}` : `@${esc(r.handle)}`;
+  const del = r.memo && !inFolder ? `<button class="memo-del" data-del="${r.memo.id}" aria-label="メモを削除">削除</button>` : '';
+  return `
+      <article class="post${r.memo ? ' mine' : ''}${inFolder ? ' reply-post' : ''}" data-id="${r.card.id}" data-rkey="${r.key}">
+        <div class="avatar">${r.icon}</div>
+        <div class="post-body">
+          <div class="post-head">
+            <span class="post-name">${esc(r.name)}</span>${r.verified ? ICON.verified : ''}
+            <span class="post-meta">${meta}</span>
+            ${del}
+          </div>
+          <div class="reply-to">返信先: <span>@${esc(a.handle)}</span>さん</div>
+          <p class="post-text">${highlight(r.text)}</p>
+          ${inFolder ? `<div class="reply-parent">${highlight(r.card.text)}</div>` : ''}
+          ${replyFavBtnHTML(r.card, r.key)}
+        </div>
+      </article>`;
+}
+
+function replyFavBtnHTML(card, key) {
+  const on = !!state.replyFavs[key];
+  return `<div class="actions reply-actions">
+      <button class="act fav${on ? ' on' : ''}" data-act="rfav" data-rfav="${key}" aria-label="${on ? 'ファボを取り消す' : 'ファボ'}" aria-pressed="${on}">
+        <span class="ico">${on ? ICON.favOn : ICON.fav}</span><span class="num">${fmtCount(replyLikeCount(card, key))}</span>
+      </button>
+    </div>`;
+}
 
 /* ---------- 描画: カード ---------- */
 function postHTML(card, { listed = false } = {}) {
@@ -365,15 +422,28 @@ const FOLDERS = {
   },
 };
 
+// ファボ一覧はカードとリプが混ざる（リプはキー「カードID:r0」などで入っている）
 function folderIds(kind) {
   const store = FOLDERS[kind].store();
-  return Object.keys(store).filter((id) => cardMap.has(id)).sort((a, b) => store[b] - store[a]);
+  const ids = Object.keys(store).filter((id) => cardMap.has(id));
+  if (kind === 'fav') ids.push(...Object.keys(state.replyFavs).filter((k) => resolveReply(k)));
+  const ts = (id) => store[id] ?? state.replyFavs[id];
+  return ids.sort((a, b) => ts(b) - ts(a));
+}
+
+// 絞り込み: リプは親カードのハッシュタグと、リプ本文で判定する
+function entryMatches(id) {
+  if (!isReplyKey(id)) return matches(cardMap.get(id));
+  const r = resolveReply(id);
+  if (filter.tag && r.card.category !== filter.tag) return false;
+  const hay = norm(r.text);
+  return filter.terms.every((t) => hay.includes(t));
 }
 
 function renderFolder(kind) {
   const f = FOLDERS[kind];
   const all = folderIds(kind);
-  const shown = all.filter((id) => matches(cardMap.get(id)));
+  const shown = all.filter(entryMatches);
   f.el.innerHTML = '';
   if (!all.length) {
     f.el.innerHTML = `<div class="empty">${f.empty}</div>`;
@@ -381,6 +451,10 @@ function renderFolder(kind) {
     f.el.innerHTML = `<div class="empty"><h2>見つかりませんでした 🔍</h2><p>${esc(filterLabel())} に一致するカードはありません。</p></div>`;
   }
   for (const id of shown) {
+    if (isReplyKey(id)) {
+      f.el.insertAdjacentHTML('beforeend', replyArticleHTML(resolveReply(id), { inFolder: true }));
+      continue;
+    }
     const card = cardMap.get(id);
     f.el.appendChild(makePost(card, { ...f.opts, listed: !!state.listed[id] }));
   }
@@ -455,7 +529,7 @@ function unlist(id, el) {
 function syncFolderButtons(id) {
   const card = cardMap.get(id);
   if (!card) return;
-  favline.querySelectorAll(`.post[data-id="${id}"]`).forEach((p) => {
+  favline.querySelectorAll(`.post[data-id="${id}"]:not([data-rkey])`).forEach((p) => {
     p.innerHTML = postHTML(card, { listed: !!state.listed[id] });
   });
 }
@@ -505,7 +579,7 @@ function updateHeader() {
     text = isFiltering() ? `${filterLabel()} · ${n}枚` : `情報セキュリティマネジメント 科目A · ${n}枚`;
   } else {
     const all = folderIds(currentView);
-    const n = all.filter((id) => matches(cardMap.get(id))).length;
+    const n = all.filter(entryMatches).length;
     text = isFiltering() ? `${filterLabel()} · ${n} / ${all.length}件` : `${all.length}件`;
   }
   $('#view-count').textContent = text;
@@ -661,38 +735,9 @@ function renderThread() {
       </div>
     </div>`;
 
-  const replyTo = `<div class="reply-to">返信先: <span>@${esc(a.handle)}</span>さん</div>`;
   const frag = [];
-  for (const r of card.replies || []) {
-    const t = TONES[r.tone] || { ...DEFAULT_TONE, name: r.tone || DEFAULT_TONE.name };
-    frag.push(`
-      <article class="post">
-        <div class="avatar">${t.icon}</div>
-        <div class="post-body">
-          <div class="post-head">
-            <span class="post-name">${esc(t.name)}</span>${r.tone === 'teacher' ? ICON.verified : ''}
-            <span class="post-meta">@${esc(t.handle)}</span>
-          </div>
-          ${replyTo}
-          <p class="post-text">${highlight(r.text)}</p>
-        </div>
-      </article>`);
-  }
-  for (const m of memosOf(card.id)) {
-    frag.push(`
-      <article class="post mine">
-        <div class="avatar">🫵</div>
-        <div class="post-body">
-          <div class="post-head">
-            <span class="post-name">自分メモ</span>
-            <span class="post-meta">@me · ${fmtAgo(m.ts)}</span>
-            <button class="memo-del" data-del="${m.id}" aria-label="メモを削除">削除</button>
-          </div>
-          ${replyTo}
-          <p class="post-text">${highlight(m.text)}</p>
-        </div>
-      </article>`);
-  }
+  (card.replies || []).forEach((_, i) => frag.push(replyArticleHTML(resolveReply(replyKey(card.id, i)))));
+  for (const m of memosOf(card.id)) frag.push(replyArticleHTML(resolveReply(memoKey(card.id, m.id))));
   frag.push('<div class="thread-end">下の入力欄から、自分用のメモをリプとして残せます ✍️</div>');
   threadReplies.innerHTML = frag.join('');
 }
@@ -716,13 +761,46 @@ threadMain.addEventListener('click', (e) => {
   renderThread();
 });
 
+function toggleReplyFav(key, el) {
+  const r = resolveReply(key);
+  if (!r) return;
+  if (state.replyFavs[key]) {
+    delete state.replyFavs[key];
+    // ファボ一覧で取り消したら一覧から消す
+    if (el && el.parentNode === favline) {
+      animateOut(el, () => { if (!favline.querySelector('.post')) renderFolder('fav'); });
+    }
+  } else {
+    state.replyFavs[key] = Date.now();
+  }
+  save(true);
+  const on = !!state.replyFavs[key];
+  document.querySelectorAll(`[data-rfav="${key}"]`).forEach((btn) => {
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? 'ファボを取り消す' : 'ファボ');
+    btn.querySelector('.ico').innerHTML = on ? ICON.favOn : ICON.fav;
+    btn.querySelector('.num').textContent = fmtCount(replyLikeCount(r.card, key));
+    btn.classList.remove('pop');
+    if (on) { void btn.offsetWidth; btn.classList.add('pop'); }
+  });
+  updateBadges();
+  if (currentView === 'fav') updateHeader();
+}
+
 threadReplies.addEventListener('click', (e) => {
+  if (!threadCard) return;
+  const rfav = e.target.closest('[data-rfav]');
+  if (rfav) { toggleReplyFav(rfav.dataset.rfav, null); if (currentView === 'fav') renderFolder('fav'); return; }
   const del = e.target.closest('[data-del]');
-  if (!del || !threadCard) return;
+  if (!del) return;
   if (!confirm('このメモを削除しますか？')) return;
   const id = threadCard.id;
   state.memos[id] = memosOf(id).filter((m) => m.id !== del.dataset.del);
   if (!state.memos[id].length) delete state.memos[id];
+  delete state.replyFavs[memoKey(id, del.dataset.del)];
+  updateBadges();
+  if (currentView === 'fav') renderFolder('fav');
   save(true);
   indexCard(threadCard);
   renderThread();
@@ -763,6 +841,7 @@ function onPostClick(e) {
   if (tag) { setTag(tag.dataset.tag); return; }
   const btn = e.target.closest('[data-act]');
   if (!btn) { openThread(id); return; } // カード本体タップでもリプ欄を開く
+  if (btn.dataset.act === 'rfav') { toggleReplyFav(btn.dataset.rfav, post); return; }
   const act = btn.dataset.act;
   if (act === 'reply') openThread(id);
   else if (act === 'listin') listIn(id, post);
@@ -860,6 +939,7 @@ function deleteMyCard(id) {
   if (!confirm('このカードを削除しますか？（メモ・ファボ・view数も消えます）')) return;
   state.posts = state.posts.filter((c) => c.id !== id);
   for (const k of ['views', 'memos', 'listed', 'favs']) delete state[k][id];
+  for (const k of Object.keys(state.replyFavs)) if (k.startsWith(id + ':')) delete state.replyFavs[k];
   save(true);
   cards = cards.filter((c) => c.id !== id);
   cardMap.delete(id);
