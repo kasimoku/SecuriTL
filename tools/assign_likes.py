@@ -1,90 +1,182 @@
-"""カードごとの「ファボ数」(likes) を、試験での出題頻度の目安から決めて cards.json に書き込む。
+"""カードのファボ数（likes）を、IPA 過去問・公開問題での実際の出題回数から付け直す。
 
-- 本文＋リプにキーワードがあるほど頻出とみなして加点（頻出テーマ > 準頻出 > マイナー）
-- カテゴリごとの基礎点（脅威・管理は高め、ストラテジ・DB・ネットワークは低め）
-- 点数の順位を 0〜1 に直し、対数スケールで 5〜約3万ファボに割り当てる（±25%の揺らぎ付き）
-- 雑談はほぼ一桁〜数百だが、たまにバズる
+手順（同じ手順で再計算できる）
+  1. python3 tools/fetch_ipa.py        # IPA から問題を取得して 1 問ずつに分ける（tools/.cache/ipa/questions.json）
+  2. python3 tools/assign_likes.py     # 数えて cards.json の likes を書き換え、tools/exam_counts.json に内訳を保存
+     python3 tools/assign_likes.py --dry-run   # 書き換えずに結果だけ表示
+
+数え方
+- 用語と同義語・略語は tools/topic_terms.txt（1行＝1トピック）
+- 「問」単位で数える：そのトピックの用語のどれかが問題文・選択肢に出てくる問の数（同じ問に何回出ても1）
+- 照合前に、問題文と用語の両方を同じ規則で正規化する
+  （全角半角の統一・空白と改行の除去・OCR で取り違えやすい文字の同一視：小書き仮名/大きい仮名、力/カ、口/ロ、一/ー など）
+  ※ パ/バ のような半濁点の取り違えは、実測で約1%と少なく、パッチ/バッチのような別語とぶつかるので同一視しない
+- OCR の誤読（例:「脆弱性」が「魔弱性」）は推測で直さず、数えない。1文字違いの候補を一覧で出す
+
+ファボ数
+- 出題0回 … 3〜20（低め）
+- 出題1回以上 … 回数の対数で 40〜約3万に割り当て（最多のトピックが約3万）
+- 同じ値が並ばないよう ±20% の揺らぎ（カードIDから決まるので毎回同じ）
+- 雑談カードと、cards.json に無い自分の投稿カードは変更しない
 """
-import json, sys, hashlib, math
+import hashlib, json, math, re, sys, unicodedata
+from pathlib import Path
 
-path = sys.argv[1]
-cards = json.load(open(path))
+ROOT = Path(__file__).resolve().parent.parent
+CARDS = ROOT / 'cards.json'
+TERMS = ROOT / 'tools' / 'topic_terms.txt'
+QUESTIONS = ROOT / 'tools' / '.cache' / 'ipa' / 'questions.json'
+COUNTS_OUT = ROOT / 'tools' / 'exam_counts.json'
 
-def rnd(key):  # 0〜1 の決定的な乱数
+ZERO_MIN, ZERO_MAX = 3, 20
+LOW, HIGH = 40, 30000
+
+# OCR で取り違えやすい文字を同一視（問題文・用語の両方に同じ変換をかける）
+FUZZY = str.maketrans({
+    'ァ': 'ア', 'ィ': 'イ', 'ゥ': 'ウ', 'ェ': 'エ', 'ォ': 'オ', 'ッ': 'ツ', 'ャ': 'ヤ', 'ュ': 'ユ', 'ョ': 'ヨ',
+    '力': 'カ', '口': 'ロ', '工': 'エ', '二': 'ニ', '一': 'ー', 'ヘ': 'へ', 'ベ': 'べ',
+    '―': 'ー', '‐': 'ー', '−': 'ー', '—': 'ー', '‑': 'ー',
+    '“': '"', '”': '"',
+})
+
+
+def norm(s):
+    s = unicodedata.normalize('NFKC', s)
+    s = re.sub(r'\s+', '', s)
+    return s.translate(FUZZY)
+
+
+def rnd(key):
     return int(hashlib.md5(key.encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
 
-# 頻出（毎回のように出る・IPA が重視する）
-HOT = {
-    '標的型攻撃': 6, 'ランサムウェア': 6, 'フィッシング': 5, 'ビジネスメール詐欺': 6, 'BEC': 5, 'Emotet': 5,
-    'ソーシャルエンジニアリング': 5, 'SQLインジェクション': 5, 'クロスサイトスクリプティング': 5, 'CSRF': 4,
-    'DDoS': 4, 'パスワードリスト攻撃': 5, 'ブルートフォース': 4, '多要素認証': 5, 'ゼロデイ': 4,
-    'ISMS': 6, '27001': 5, '27002': 5, 'リスクアセスメント': 6, 'リスク対応': 6, 'リスク移転': 5, 'リスク回避': 5,
-    'リスク低減': 5, 'リスク保有': 5, 'リスク分析': 4, 'リスク評価': 4, '機密性': 4, '完全性': 4, '可用性': 4,
-    'CSIRT': 6, 'インシデント': 4, 'BCP': 4, '情報セキュリティポリシー': 5, '基本方針': 3,
-    '個人情報保護法': 6, '要配慮個人情報': 5, '個人情報': 3, '不正アクセス禁止法': 6, '不正競争防止法': 5,
-    '営業秘密': 5, '著作権': 4, 'サイバーセキュリティ基本法': 4, 'サイバーセキュリティ経営ガイドライン': 6,
-    '委託先': 5, '内部不正': 5, 'シャドーIT': 4, 'テレワーク': 4, 'BYOD': 3,
-    '公開鍵': 4, '共通鍵': 4, '秘密鍵': 4, 'デジタル署名': 5, 'ハッシュ': 4, 'PKI': 4, '認証局': 4,
-    'ファイアウォール': 4, 'WAF': 4, 'DMZ': 4, 'IDS': 3, 'IPS': 3, 'VPN': 3, 'TLS': 3,
-    'バックアップ': 4, '脆弱性': 3, 'パッチ': 3, '最小権限': 4, 'アクセス制御': 3, 'ログ': 2,
-    '10大脅威': 6, 'IPA': 3, '誤送信': 4, '紛失': 3, 'マルウェア': 3, 'ウイルス': 2, 'ボット': 3,
-    'サプライチェーン': 4, '水飲み場': 4, 'APT': 3, 'ゼロトラスト': 4, 'EDR': 3, 'MDM': 3, 'NOTICE': 3,
-}
-# 準頻出
-WARM = {
-    'システム監査': 3, '内部統制': 3, 'SLA': 3, 'ITIL': 2, 'サービスマネジメント': 2, '情報セキュリティ監査': 3,
-    '電子署名法': 3, '労働者派遣': 2, '請負': 2, 'プロバイダ': 2, '情報流通プラットフォーム': 2,
-    'ISMAP': 3, 'CVSS': 3, 'JVN': 3, 'SECURITY ACTION': 3, '情報処理安全確保支援士': 2,
-    'S/MIME': 0, 'SPF': 3, 'DKIM': 3, 'DMARC': 3, 'IoT': 2, 'クラウド': 2, '生体認証': 3, 'シングルサインオン': 3,
-    '耐タンパ': 2, 'サンドボックス': 2, 'DLP': 2, 'SIEM': 2, 'UTM': 2, 'NAT': 1, 'プロキシ': 2,
-}
-# マイナー寄り（コアでめったに出ない）
-COLD = {
-    '損益分岐点': -3, 'ROE': -3, '財務諸表': -3, '貸借対照表': -3, '減価償却': -3, '正規化': -2, 'ロールフォワード': -3,
-    'ロールバック': -2, '排他制御': -2, 'デッドロック': -3, 'ACID': -2, 'ABC分析': -3, 'SWOT': -2, 'PPM': -3,
-    'バランススコアカード': -3, 'EVM': -3, 'アローダイアグラム': -3, 'ファンクションポイント': -3, 'RFM': -3,
-    'アドホック': -3, '冗長化': -1, 'ポート番号': -2, 'サブネット': -3, 'IPv6': -2, 'チェックポイント': -3,
-}
-CAT_BASE = {
-    '脅威': 3.0, '管理': 3.0, 'セキュリティ基礎': 2.5, '法務': 2.8, '認証': 2.8, '暗号': 2.0, '技術的対策': 2.0,
-    'マネジメント': 0.8, 'ネットワーク': 0.4, 'ストラテジ': 0.0, 'データベース': -0.5,
-}
 
-def score(c):
-    hay = c['text'] + ' ' + ' '.join(r['text'] for r in c.get('replies', []))
-    s = CAT_BASE.get(c['category'], 1.0)
-    # 本文に出てくる語を重視し、リプにしか出てこない語は控えめに数える
-    hits = sorted(((w if k in c['text'] else w * 0.35) for k, w in HOT.items() if k in hay), reverse=True)
-    s += sum(w * (0.6 ** i) for i, w in enumerate(hits))  # たくさん当たっても青天井にしない
-    s += sum(w for k, w in WARM.items() if k in hay) * 0.5
-    s += sum(w for k, w in COLD.items() if k in hay)
-    return s
+def load_topics():
+    topics = []
+    for line in TERMS.read_text().splitlines():
+        if not line.strip() or line.startswith('#'):
+            continue
+        ids, terms = (x.strip() for x in line.split('|', 1))
+        # 「re:」で始まる語は正規表現（行末まで）
+        regex = None
+        if 're:' in terms:
+            terms, regex = terms.split('re:', 1)
+        words = [t for t in terms.split('/') if t.strip()]
+        pats = []
+        for w in words:
+            n = norm(w)
+            if re.fullmatch(r'[A-Za-z0-9&.\-]+', n):  # 英字の略語は前後が英字でない所だけ
+                pats.append(re.compile(rf'(?<![A-Za-z]){re.escape(n)}(?![A-Za-z])'))
+            else:
+                pats.append(re.compile(re.escape(n)))
+        if regex:
+            pats.append(re.compile(norm(regex)))
+        topics.append({'ids': [i.strip() for i in ids.split(',')], 'terms': words + ([f're:{regex}'] if regex else []), 'pats': pats})
+    return topics
 
-exam = [c for c in cards if c['category'] != '雑談']
-ranked = sorted(exam, key=lambda c: (score(c), rnd('tie' + c['id'])))
-for i, c in enumerate(ranked):
-    p = i / (len(ranked) - 1)                    # 0 = 最もマイナー, 1 = 最頻出
-    base = 10 ** (0.7 + 3.8 * p ** 1.3)          # 約5 〜 約3万
-    c['likes'] = max(1, round(base * (0.75 + 0.5 * rnd('j' + c['id']))))
 
-for c in cards:
-    if c['category'] != '雑談':
-        continue
-    r = rnd('z' + c['id'])
-    if r > 0.93:   c['likes'] = round(8000 + 40000 * rnd('v' + c['id']))  # なぜかバズる
-    elif r > 0.7:  c['likes'] = round(50 + 400 * rnd('v' + c['id']))
-    else:          c['likes'] = round(rnd('v' + c['id']) * 30)
+KANA_HIRA = re.compile(r'[ぁ-ん、，。．,.]')
 
-json.dump(cards, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-def show(lst):
-    for c in lst: print(f"{c['likes']:>6}  [{c['category']}] {c['text'][:40]}")
-by = sorted(exam, key=lambda c: -c['likes'])
-print('--- 多い'); show(by[:10])
-print('--- 中くらい'); show(by[len(by)//2:len(by)//2+5])
-print('--- 少ない'); show(by[-10:])
-from statistics import median
-for cat in CAT_BASE:
-    v = [c['likes'] for c in exam if c['category'] == cat]
-    print(f'{cat}: 中央値 {median(v):.0f}')
-print('雑談バズ:', [c['text'][:15] for c in cards if c['category']=='雑談' and c['likes'] > 5000])
+def near_misses(word, text, clean, rare):
+    """word と1文字だけ違う並び（OCR誤読の候補）を text から探す。
+    - 3文字以上の非英字語のみ。違う文字がひらがな・句読点のもの（「の管理」など普通の言い回し）は除く
+    - その並びが、文字情報のある公開問題やカード本文（clean）に一度でも出てくるなら実在の語とみなして除く
+    - 違う文字が OCR した全問題で数回しか出てこない珍しい文字（rare）のときだけ候補にする（「魔弱性」の「魔」など）"""
+    n = norm(word)
+    if len(n) < 3 or re.fullmatch(r'[A-Za-z0-9&.\-/]+', n):
+        return []
+    hits = []
+    for i in range(len(text) - len(n) + 1):
+        seg = text[i:i + len(n)]
+        diff = [k for k, (a, b) in enumerate(zip(seg, n)) if a != b]
+        if len(diff) != 1 or KANA_HIRA.match(seg[diff[0]]) or seg in clean or seg[diff[0]] not in rare:
+            continue
+        hits.append(seg)
+    return hits
+
+
+def main():
+    dry = '--dry-run' in sys.argv
+    data = json.loads(QUESTIONS.read_text())
+    qs = data['questions']
+    qtext = [norm(q['text']) for q in qs]
+    topics = load_topics()
+    cards = json.loads(CARDS.read_text())
+    by_id = {c['id']: c for c in cards}
+
+    # すべての試験カードがどれかのトピックに入っているか確認
+    covered = {i for t in topics for i in t['ids']}
+    exam_ids = [c['id'] for c in cards if c['category'] != '雑談' and c.get('author') != 'me']
+    missing = [i for i in exam_ids if i not in covered]
+    unknown = [i for i in covered if i not in by_id]
+    if missing or unknown:
+        sys.exit(f'topic_terms.txt の対応漏れ: カードに無いID {unknown[:10]} / 用語未設定のカード {missing[:10]}')
+
+    for t in topics:
+        hit = [k for k, tx in enumerate(qtext) if any(p.search(tx) for p in t['pats'])]
+        t['count'] = len(hit)
+        t['hits'] = [f"{qs[k]['exam']}-問{qs[k]['no']}" for k in hit]
+        t['per_term'] = {w: sum(1 for tx in qtext if p.search(tx)) for w, p in zip(t['terms'], t['pats'])}
+
+    # OCR 誤読の候補（OCR した問で、用語と1文字違いの並びがあり、その問には正しい用語が無いもの）
+    clean = '\n'.join([qtext[k] for k, q in enumerate(qs) if q['source'] != 'ocr']
+                      + [norm(c['text'] + ''.join(r['text'] for r in c.get('replies', []))) for c in cards])
+    from collections import Counter
+    freq = Counter(''.join(qtext[k] for k, q in enumerate(qs) if q['source'] == 'ocr'))
+    rare = {ch for ch, n in freq.items() if n <= 3}
+    ocr_suspects = {}
+    for t in topics:
+        for w, p in zip(t['terms'], t['pats']):
+            if w.startswith('re:'):
+                continue
+            for k, q in enumerate(qs):
+                if q['source'] != 'ocr' or any(pp.search(qtext[k]) for pp in t['pats']):
+                    continue  # このトピックは数えられている問なので関係ない
+                for seg in near_misses(w, qtext[k], clean, rare):
+                    ocr_suspects.setdefault((q['exam'], q['no'], seg), norm(w))
+
+    cmax = max(t['count'] for t in topics)
+    old = {c['id']: c.get('likes', 0) for c in cards}
+    for t in topics:
+        for cid in t['ids']:
+            j = 0.8 + 0.4 * rnd('j' + cid)
+            if t['count'] == 0:
+                likes = ZERO_MIN + (ZERO_MAX - ZERO_MIN) * rnd('z' + cid)
+            else:
+                x = math.log1p(t['count']) / math.log1p(cmax)
+                likes = 10 ** (math.log10(LOW) + (math.log10(HIGH) - math.log10(LOW)) * x) * j
+            by_id[cid]['likes'] = max(1, round(likes))
+
+    exams = data['sources']
+    out = {
+        'note': '科目A相当の問題で、各トピックの用語が出てきた「問」の数。tools/assign_likes.py が生成',
+        'exams': [{'exam': e['exam'], 'questions': e['questions'], 'url': e['url']} for e in exams],
+        'total_questions': len(qs),
+        'topics': [{'ids': t['ids'], 'terms': t['terms'], 'count': t['count'], 'per_term': t['per_term'], 'hits': t['hits']} for t in topics],
+        'ocr_suspects': [{'exam': e, 'no': n, 'read_as': s, 'maybe': w} for (e, n, s), w in sorted(ocr_suspects.items())],
+    }
+    if not dry:
+        CARDS.write_text(json.dumps(cards, ensure_ascii=False, indent=1))
+        COUNTS_OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+
+    # ---- 結果表示 ----
+    print(f'過去問 {len(exams)} 回分・科目A相当 {len(qs)} 問 / トピック {len(topics)} / 最多 {cmax} 問')
+    zero = [t for t in topics if t['count'] == 0]
+    print(f'出題0回のトピック: {len(zero)}')
+    def label(cid):
+        c = by_id[cid]
+        return f"{cid} [{c['category']}] {c['text'][:38]}"
+    moves = []
+    for cid in exam_ids:
+        a, b = old[cid] or 1, by_id[cid]['likes']
+        moves.append((math.log10(b / a), cid, a, b))
+    moves.sort()
+    print('--- 大きく上がった'); [print(f'  {a:>6} → {b:>6}  {label(cid)}') for _, cid, a, b in moves[::-1][:10]]
+    print('--- 大きく下がった'); [print(f'  {a:>6} → {b:>6}  {label(cid)}') for _, cid, a, b in moves[:10]]
+    print('--- OCR 誤読の候補（数えていない）')
+    for (e, n, s), w in sorted(ocr_suspects.items()):
+        print(f'  {e} 問{n}: 「{s}」（「{w}」の誤読？）')
+
+
+if __name__ == '__main__':
+    main()

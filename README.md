@@ -32,7 +32,7 @@
 
 - `image` は任意。`ismpic/` などの画像パスを入れるとカードに画像が付く（横長 1.91:1 で切り抜き表示）
 - `author` は任意。`app.js` の `EXTRA_AUTHORS` のキー（`kusonemui` など）か、元の12アカウントのハンドル（`juken_a` など）を書くと、そのアカウントの投稿になる
-- `likes` は任意。カードに表示するファボ数の初期値（試験での出題頻度の目安。頻出ほど大きい）
+- `likes` は任意。カードに表示するファボ数の初期値。IPA の過去問・公開問題での出題回数から `tools/assign_likes.py` で計算する（下記）
 - `id` は一意にする（view数・メモ・リストは id で保存されるので、後から変えない）
 - `tone` に使える値: `teacher` `gal` `cynic` `hotblood` `kansai` `butler` `chuuni` `granny` `robot`
   （増やすときは `app.js` の `TONES` に追加。未登録の tone は「名無し」で表示される）
@@ -58,3 +58,23 @@ localStorage の `secutl:v1` に保存（端末・ブラウザごと）。
 ```json
 { "views": { "c001": 3 }, "memos": { "c001": [{ "id": "…", "text": "…", "ts": 0 }] }, "listed": { "c001": 1765000000000 }, "favs": { "c001": 1765000000000 } }
 ```
+
+## ファボ数の再計算（過去問の出題回数）
+
+カードのファボ数は、IPA 公式サイトの情報セキュリティマネジメント試験の過去問・公開問題（科目A相当）に、
+各カードの用語が何問出てきたかで決めています。macOS で次を実行すると、同じ手順で再計算できます。
+
+```bash
+python3 tools/fetch_ipa.py      # IPA から問題冊子を取得してテキスト化（画像PDFは Vision で OCR）
+python3 tools/assign_likes.py   # 出題回数を数えて cards.json の likes を更新
+```
+
+| ファイル | 役割 |
+|---|---|
+| `tools/topic_terms.txt` | カードごとの数える用語・同義語・略語（ここを直すと数え方が変わる） |
+| `tools/exam_counts.json` | 数えた結果（対象の年度、トピックごとの出題数と該当した問、OCR誤読の候補） |
+| `tools/fetch_ipa.py` / `ocr.swift` / `pdftext.swift` | 問題の取得とテキスト化 |
+
+- 対象：平成28年度春期〜令和元年度秋期の午前（各50問）と、令和5年度以降の公開問題の問1〜12
+- 令和2〜4年度は IPA が問題を公開していないため含まれません
+- ダウンロードした PDF とテキストは `tools/.cache/`（git 管理外）に置かれます
